@@ -131,7 +131,7 @@ Where does posterior uncertainty come from?
 ::::
 
 ## Doob's Theorem
-[With infinitely many observations, the posterior mean converges to the $\Theta$ that generated the data]{.subtitle}
+[Given the complete dataset, the posterior mean converges to the data-generating parameter $\Theta$]{.subtitle}
 
 ::: {.box style="margin-top: 2em"}
 [**Theorem (Doob)** \[2\]]{style="color: #2F2F2F"}
@@ -147,51 +147,13 @@ $$
 
 ::: {style="padding-top: 1em"}
 ::: fragment
-- We only observe a fixed sample $y_{1:n}$ instead of an infinite sequence $Y_{1:\infty}$
+- Only a fixed sample $y_{1:n}$ is observed, not $Y_{1:\infty}$
+- Doob still holds given $y_{1:n}$, with $\Theta \sim \pi(\theta \mid y_{1:n})$ and $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
 :::
 
 ::: fragment
-- Uncertainty about $\Theta$ stems entirely from the missing observations $Y_{n+1:\infty}$
+[Impute $Y_{n+1:\infty}$ → $\bar\theta_N$ is a draw from $\pi(\theta \mid y_{1:n})$ → spread of the draws quantifies uncertainty]{.then}
 :::
-
-::: fragment
-[Generate possible realizations of $Y_{n+1:\infty}$ to quantify uncertainty about $\Theta$ after observing $y_{1:n}$]{.then}
-:::
-:::
-
-## Predictive resampling
-[The missing observations $Y_{n+1:\infty}$ are simulated up to a large horizon $N$]{.subtitle}
-
-::: {.box style="margin-top: 0.4em; font-size: 0.9em; --r-block-margin: 10px"}
-[**Algorithm - Predictive Resampling**]{style="color: #2F2F2F"}
-
-Input: observed data $y_{1:n}$, number of paths $B$, horizon $N > n$
-
-Compute the initial predictive $P_n$ from $y_{1:n}$
-
-For $b = 1, \dots, B$:
-
-::: {style="padding-left: 1.5em"}
-For $i = n+1, \dots, N$:
-
-::: {style="padding-left: 1.5em"}
-[[▷]{style="font-size: 0.7em; margin-right: 0.4em"}simulate the next observation]{style="float: right; width: 25em; text-align: left; color: #8C8C8C"}Sample $Y_i \sim P_{i-1}$
-
-[[▷]{style="font-size: 0.7em; margin-right: 0.4em"}update the predictive with the new observation]{style="float: right; width: 25em; text-align: left; color: #8C8C8C"}Update $P_i \leftarrow \{P_{i-1}, Y_i\}$
-:::
-
-[[▷]{style="font-size: 0.7em; margin-right: 0.4em"}compute the parameter on the completed data]{style="float: right; width: 25em; text-align: left; color: #8C8C8C"}Evaluate $\theta_N^{(b)} = \theta(y_{1:n}, Y_{n+1:N})$
-:::
-
-Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
-:::
-
-::: {style="padding-top: 0.3em"}
-[Predictive resampling is utilized to express uncertainty about the parameter estimated from $y_{1:n}$]{.then}
-:::
-
-::: {style="text-align: right; padding-top: 0.1em"}
-[Algorithm adapted from \[1\]]{.source}
 :::
 
 ## Predictive Resampling Framework - Demonstration
@@ -226,7 +188,7 @@ window.addEventListener('load', () => {
 ::: qa
 [Where does posterior uncertainty come from?]{.asked}
 
-[From the missing observations $Y_{n+1:\infty}$, which we can simulate using predictive resampling]{.then}
+[From the missing observations $Y_{n+1:\infty}$, whose uncertainty characterizes the spread of $\Theta$]{.then}
 :::
 
 ## {.question data-q="2"}
@@ -238,11 +200,33 @@ How does predictive Bayes reproduce traditional Bayes?
 # Making the predictive resampling framework explicit
 [The framework is made explicit by three design choices]{.subtitle}
 
-:::: {style="display: flex; align-items: stretch; gap: 3em; margin-top: 2em"}
-::: {.box style="margin: 0; flex: 0 0 44%; box-sizing: border-box; font-size: 0.9em; --r-block-margin: 22px"}
+```{=html}
+<style>
+.pr-split .pr-algo    { position: relative; }
+.pr-note              { position: absolute; left: calc(100% + 3em); white-space: nowrap;
+                        color: #8C8C8C; transition: opacity 0.4s ease; }
+.pr-note .tri         { font-size: 0.7em; margin-right: 0.4em; }
+.pr-choices ul        { margin-top: 0; margin-bottom: 0; }
+.pr-c1, .pr-c2, .pr-c3 { transition: color 0.4s ease 0.3s; }
+section:has(.pr-go.visible) .pr-c1 { color: #00883A; }
+section:has(.pr-go.visible) .pr-c2 { color: #D9822B; }
+section:has(.pr-go.visible) .pr-c3 { color: #2F6DB5; }
+.pr-split .pr-choices { opacity: 0; visibility: hidden; transition: opacity 0.4s ease 0.3s, visibility 0s 0.3s; }
+section:has(.pr-go.visible) .pr-note              { opacity: 0; }
+section:has(.pr-go.visible) .pr-split .pr-choices { opacity: 1; visibility: visible; }
+</style>
+```
+
+<!-- step 1: notes fade out, design choices fade in -->
+::: {style="display: none"}
+[]{.fragment .pr-go fragment-index="1"}
+:::
+
+:::: {.pr-split style="display: flex; align-items: stretch; gap: 3em; margin-top: 2em"}
+::: {.box .pr-algo style="margin: 0; align-self: flex-start; flex: 0 0 47%; box-sizing: border-box; font-size: 0.9em; --r-block-margin: 22px"}
 [**Algorithm - Predictive Resampling**]{style="color: #2F2F2F"}
 
-Compute $\textcolor{#00883A}{P_n}$ from $y_{1:n}$; choose $B$, $N$
+Compute [$P_n$]{.pr-c1} from $y_{1:n}$; choose $B$ paths, horizon $N$
 
 For $b = 1, \dots, B$:
 
@@ -250,37 +234,36 @@ For $b = 1, \dots, B$:
 For $i = n+1, \dots, N$:
 
 ::: {style="padding-left: 1.5em"}
-Sample $Y_i \sim P_{i-1}$
+Sample $Y_i \sim P_{i-1}$[[▷]{.tri}simulate the next observation]{.pr-note}
 
-Update $\textcolor{#D9822B}{P_i \leftarrow \{P_{i-1}, Y_i\}}$
+Update [$P_i \leftarrow \{P_{i-1}, Y_i\}$]{.pr-c2}[[▷]{.tri}update the predictive with the new observation]{.pr-note}
 :::
 
-Evaluate $\theta_N^{(b)} = \textcolor{#2F6DB5}{\theta}(y_{1:n}, Y_{n+1:N})$
+Evaluate $\theta_N^{(b)} =$ [$\theta$]{.pr-c3}$(y_{1:n}, Y_{n+1:N})$[[▷]{.tri}compute the parameter on the completed data]{.pr-note}
 :::
 
 Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 :::
 
-::: {style="flex: 1; font-size: 0.9em; --r-block-margin: 0px; display: flex; flex-direction: column; justify-content: space-between; padding: 0.5em 0"}
-[**Traditional Bayesian Inference**]{.fragment fragment-index="1"}
+::: {.pr-choices style="flex: 1; font-size: 0.9em; --r-block-margin: 0px; display: grid; grid-template-rows: auto repeat(3, 1fr); row-gap: 0.6em; padding: 0.5em 0"}
+**3 Design Choices** [**for Traditional Bayesian Inference**]{.fragment fragment-index="2"}
 
 [**(1)** Initial Predictive Density]{style="color: #00883A"}\
-[Posterior predictive given the observed data $y_{1:n}$]{.fragment fragment-index="1" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[Posterior predictive given the observed data $y_{1:n}$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 
 ::: {}
 [**(2)** Update Rule for the Predictive Density]{style="color: #D9822B"}
 
-::: {.fragment fragment-index="1" style="color: #2F2F2F; margin-top: 0.35em"}
+::: {.fragment fragment-index="2" style="color: #2F2F2F; margin-top: 0.35em"}
 - Sample $Y_i$ from the current predictive density
 - Update the posterior distribution and predictive density
 :::
 :::
 
-[**(3)** Statistic of Interest]{style="color: #2F6DB5"}\
-[Posterior mean of $\theta$ given $\{y_{1:n}, Y_{n+1:N}\}$]{.fragment fragment-index="1" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[**(3)** Parameter of Interest]{style="color: #2F6DB5"}\
+[Posterior mean of the model parameter $\theta$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 :::
 ::::
-
 
 ## Predictive Resampling - Traditional Bayesian Inference
 [With the Bayesian design choices, the endpoints recover the posterior $\pi(\theta \mid y_{1:n})$]{.subtitle}
@@ -292,38 +275,42 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 :::
 
 ## Equivalence of predictive Bayes with traditional Bayes
-[De Finetti's representation theorem links traditional Bayesian inference to a predictive framework]{.subtitle}
+[The joint of the imputed data can be written via the predictive rule and as prior × likelihood]{.subtitle}
 
 - **Exchangeability:** $p(y_1, \dots, y_n) = p(y_{\sigma(1)}, \dots, y_{\sigma(n)})$ for all $n$ and every reordering $\sigma$
-- **de Finetti \[4\]:** infinite exchangeable sequences of observations have an implicit prior $\times$ likelihood
+- **de Finetti \[4\]:** infinite exchangeable sequences have an implicit prior $\times$ likelihood representation
 
 ::: fragment
-- Bayesian posterior predictive makes the imputed sequence $Y_{n+1}, Y_{n+2}, \dots$ exchangeable
+- Bayesian posterior predictive generates an exchangeable imputed sequence $Y_{n+1}, Y_{n+2}, \dots$
 :::
 
-::: {.box .fragment style="padding: 0.4em 1em 0.3em; margin-top: 0.8em"}
+::: {.box .fragment style="padding: 0.4em 1em 0.3em; margin-top: 0.8em; font-size: 0.92em"}
 ::: r-stack
 ::: {}
 $$
-\underbrace{\prod_{i=n+1}^{N} p(y_i \mid y_{1:i-1})}_{\mathclap{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(Bayesian posterior predictive)}}}}}
-\;=\; \underbrace{p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\text{joint probability of missing data}}
+\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}
+\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\; \underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}
 \phantom{\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;
-\underbrace{\int \prod_{i=n+1}^{N} f(y_i \mid \theta)\, \pi(\theta \mid y_{1:n})\, d\theta}_{\text{posterior} \,\times\, \text{likelihood}}}
+\underbrace{\int \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)\, \pi(\theta \mid y_{1:n})\, d\theta}_{\substack{\text{prior} \,\times\, \text{likelihood} \\ \textcolor{#8C8C8C}{\text{(prior for the imputed data)}}}}}
 $$
 :::
 
 ::: fragment
 $$
-\phantom{\underbrace{\prod_{i=n+1}^{N} p(y_i \mid y_{1:i-1})}_{\mathclap{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(Bayesian posterior predictive)}}}}}
-\;=\; \underbrace{p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\text{joint probability of missing data}}}
+\phantom{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}
+\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\; \underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
 \;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;
-\underbrace{\int \prod_{i=n+1}^{N} f(y_i \mid \theta)\, \pi(\theta \mid y_{1:n})\, d\theta}_{\text{posterior} \,\times\, \text{likelihood}}
+\underbrace{\int \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)\, \pi(\theta \mid y_{1:n})\, d\theta}_{\substack{\text{prior} \,\times\, \text{likelihood} \\ \textcolor{#8C8C8C}{\text{(prior for the imputed data)}}}}
 $$
 :::
 :::
 :::
 
-[Predictive rule produces $Y_{n+1:N}$, yielding $\bar\theta_N = \mathbb{E}[\Theta \mid y_{1:n}, Y_{n+1:N}] \overset{\text{a.s.}}{\longrightarrow} \Theta \sim \pi(\theta \mid y_{1:n})$ via Doob \[2\]]{.then .fragment}
+::: fragment
+- Hence $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
+:::
+
+[Based on Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta \sim \pi(\theta \mid y_{1:n})$ for $N \to \infty$]{.then .fragment}
 
 ## {.answer}
 
@@ -381,12 +368,27 @@ $E[P_\infty(y) \mid y_{1:n}] = P_n(y)$
 [What do the predictive distributions themselves converge to?]{.then}
 
 ## From the predictive to the martingale posterior
-[Under c.i.d., predictive $P_N$ and empirical $F_N$ share the same limit $P_\infty = F_\infty$ \[5\]]{.subtitle}
+[How the predictive $P_N$ and the empirical $F_N$ of the completed data evolve as $N$ grows]{.subtitle}
 
-<iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=16"></iframe>
+<iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=30" style="height: 570px"></iframe>
 
 ::: {style="display: none"}
-[]{.fragment .mp-step}[]{.fragment .mp-step}[]{.fragment .mp-step}[]{.fragment .mp-step}[]{.fragment .mp-step}[]{.fragment .mp-step}[]{.fragment .mp-step}[]{.fragment .mp-step}
+[]{.fragment .mp-step fragment-index="1"}[]{.fragment .mp-step fragment-index="2"}[]{.fragment .mp-step fragment-index="3"}[]{.fragment .mp-step fragment-index="5"}[]{.fragment .mp-step fragment-index="6"}[]{.fragment .mp-step fragment-index="7"}[]{.fragment .mp-step fragment-index="8"}[]{.fragment .mp-step fragment-index="9"}
+:::
+
+::: {style="display: grid; justify-items: start; text-align: left"}
+::: {.fragment .fade-in-then-out fragment-index="4" style="grid-area: 1 / 1"}
+[Under c.i.d. \[5\], $P_N$ and $F_N$ share the same limit $P_\infty = F_\infty$]{.then}
+:::
+::: {.fragment .fade-in-then-out fragment-index="5" style="grid-area: 1 / 1"}
+[Each resampled path $b$ has its own limit $F_\infty^{(b)} = P_\infty^{(b)}$]{.then}
+:::
+::: {.fragment .fade-in-then-out fragment-index="6" style="grid-area: 1 / 1"}
+[Applying $\theta$ to each limit gives one value $\theta(F_\infty^{(b)})$ per path]{.then}
+:::
+::: {.fragment fragment-index="7" style="grid-area: 1 / 1"}
+[The values $\theta(F_\infty^{(b)})$ form the martingale posterior]{.then}
+:::
 :::
 
 ## Martingale posterior
@@ -405,13 +407,15 @@ $$
 - $\Pi(F_\infty \mid y_{1:n})$: distribution of $F_\infty$ given the observed data, implied by the predictives
 :::
 
+::: fragment
 - In practice we stop at a finite horizon $N$:
 
 $$
 \Pi_N(\theta_N \le t \mid y_{1:n}) = \int \mathbb{1}\{\theta(F_N) \le t\}\; p(y_{n+1:N} \mid y_{1:n})\, dy_{n+1:N}
 $$
+:::
 
-[Which predictive sequences $P_n, P_{n+1}, \dots$ achieve predictive coherence?]{.then}
+[Which predictive sequences $P_n, P_{n+1}, \dots$ achieve predictive coherence?]{.then .fragment}
 
 ## Martingale property
 [The key criterion for the choice of the predictive rule is the martingale property \[7\]]{.subtitle}
@@ -511,6 +515,11 @@ Practical applications of predictive Bayesian inference
 [Original demo: path 1 pauses after 25 observations; hover shows the predictive density]{.subtitle}
 
 <iframe class="embed" src="resources/martingale_posterior_full.html?embed&v=2"></iframe>
+
+## Backup: Predictive Resampling for a variance parameter {visibility="uncounted"}
+[$Y \mid \sigma^2 \sim \mathcal N(0, \sigma^2)$, $\sigma^2 \sim \mathrm{IG}(3, 2)$: here $\theta = \sigma^2$, so $\bar\theta_N$ is a posterior mean, not a data average]{.subtitle}
+
+<iframe class="embed" src="resources/martingale_posterior_variance.html?embed&v=2"></iframe>
 
 ## Backup: Exchangeability in predictive resampling {visibility="uncounted"}
 [Reordering the imputed observations changes the path, but not the endpoint $\bar\theta_N$]{.subtitle}
