@@ -4,7 +4,7 @@ subtitle: "Theory of Modern Inference"
 tagline: "Seminar presentation"
 author: "Alexander Winterstetter"
 supervisor: "Prof. David Rügamer"
-date: 2027-01-07
+date: 2027-01-08
 date-format: "Do MMMM YYYY"
 title-image: resources/title-figure.svg   # modern look only; remove to show just the text
 format:
