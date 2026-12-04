@@ -281,7 +281,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 - **de Finetti \[4\]:** infinite exchangeable sequences have an implicit prior $\times$ likelihood representation
 
 ::: fragment
-- Bayesian posterior predictive generates an exchangeable imputed sequence $Y_{n+1}, Y_{n+2}, \dots$
+- An exchangeable predictive rule (e.g. Bayesian posterior predictive) generates exchangeable $Y_{n+1}, Y_{n+2}, \dots$
 :::
 
 ::: {.box .fragment style="padding: 0.4em 1em 0.3em; margin-top: 0.8em; font-size: 0.92em"}

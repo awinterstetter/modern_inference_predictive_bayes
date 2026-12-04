@@ -1,0 +1,10 @@
+# generated results (recreate with scripts/*.sh)
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
