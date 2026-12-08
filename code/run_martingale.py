@@ -23,6 +23,7 @@ p.add_argument("--rho", type=float, default=DEFAULT_RHO)
 p.add_argument("--seed", type=int, default=1)
 p.add_argument("--bias-inflation", type=float, default=DEFAULT_BIAS_INFLATION)
 p.add_argument("--no-blowup", action="store_true")
+p.add_argument("--plot-only", action="store_true", help="load the chains saved in --out and only redraw")
 args = p.parse_args()
 
 d = np.load(args.npz)
@@ -30,20 +31,26 @@ y_grid, P0_cdf, x_test = d["y_grid"], d["cdf"], d["x_test"]   # P0_cdf: (K, n_ev
 n_context = len(d["x_train"])
 dim = 1                                                       # x is one-dimensional
 
-schedule = learning_rate(dim, bias_inflation=args.bias_inflation)
-res = get_posterior(
-    y_grid, n_context, args.B, args.T, P0_cdf, args.rho, args.seed,
-    alpha_schedule=schedule,
-    alpha_dimension=dim,
-    use_blowup=not args.no_blowup,
-    alpha_bias_inflation=args.bias_inflation,
-)
-intervals = median_intervals_from_resamples(res, y_grid)      # (n_eval, 2)
+if args.plot_only:                                            # reuse the saved chains, only redraw
+    saved = np.load(args.out)
+    res = [{"PN": PN_j} for PN_j in saved["PN"]]
+    intervals = saved["intervals"]
+    print(f"loaded {args.out} (no recomputation)")
+else:
+    schedule = learning_rate(dim, bias_inflation=args.bias_inflation)
+    res = get_posterior(
+        y_grid, n_context, args.B, args.T, P0_cdf, args.rho, args.seed,
+        alpha_schedule=schedule,
+        alpha_dimension=dim,
+        use_blowup=not args.no_blowup,
+        alpha_bias_inflation=args.bias_inflation,
+    )
+    intervals = median_intervals_from_resamples(res, y_grid)      # (n_eval, 2)
 
-np.savez(args.out, x_test=x_test, y_grid=y_grid, intervals=intervals,
-         PN=np.stack([r["PN"] for r in res]))                 # PN: (n_eval, K, B)
-print(f"saved {args.out}: median 90% interval width "
-      f"{np.median(intervals[:, 1] - intervals[:, 0]):.3f}")
+    np.savez(args.out, x_test=x_test, y_grid=y_grid, intervals=intervals,
+             PN=np.stack([r["PN"] for r in res]))                 # PN: (n_eval, K, B)
+    print(f"saved {args.out}: median 90% interval width "
+          f"{np.median(intervals[:, 1] - intervals[:, 0]):.3f}")
 
 # --- Figure 1 style: Optimal (analytic) vs. martingale posterior, evaluated on x_test ---
 true_med = basis(x_test) @ d["theta"]                         # true median f(x)
@@ -69,7 +76,11 @@ for ax, (name, sizes, med, lo, hi) in zip(axes, panels):
     ax.set_title(f"{name}  ({sizes})   coverage = {cov:.3f}, length = {length:.3f}", fontsize=10)
     print(f"{name} ({sizes}): coverage {cov:.3f}, length {length:.3f}")
 axes[1].set_ylabel("")
-fig.tight_layout()
+handles, labels = axes[0].get_legend_handles_labels()          # one shared legend below both panels
+for ax in axes:
+    ax.get_legend().remove()
+fig.legend(handles, labels, loc="lower center", ncol=len(labels), frameon=False, fontsize=12)
+fig.tight_layout(rect=(0, 0.09, 1, 1))
 fig_path = args.fig or args.out.rsplit(".", 1)[0] + ".png"
 fig.savefig(fig_path, dpi=200, bbox_inches="tight")
 plt.close(fig)
