@@ -495,7 +495,7 @@ Practical applications of predictive Bayesian inference
 ::: {.incremental}
 (1) Start with the initial predictive distribution $P_0(y \mid x)$ from the black-box model
 
-(2) Sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update, for $i = 1, \dots, N$:
+(2) Repeatedly sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update predictive:
 
     $$
     P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smooth bump at new draw } Y_i}
@@ -508,9 +508,9 @@ Practical applications of predictive Bayesian inference
 (4) By repeating steps (2) and (3) $B$ times, we get a distribution of $\theta$s
 :::
 
-[Martingale posterior of $\theta$ quantifies the model's uncertainty about the true $P(y \mid x)$]{.then .fragment}
+[Martingale posterior quantifies model uncertainty]{.then .fragment}
 
-## Approximate credible intervals using the martingale posterior
+## Credible intervals based on the martingale posterior
 [90% credible intervals for the median, one simulated dataset ($n = 200$): Optimal (true model known) vs. martingale posterior on TabICL \[9\]]{.subtitle}
 
 ![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
@@ -522,41 +522,44 @@ Practical applications of predictive Bayesian inference
 
 [Martingale posteriors can do uncertainty quantification for black-box models without relying on a prior $\times$ likelihood setup]{.then .fragment}
 
-## Practical Implications of Predictive Bayes
+## Discussion & Limitations
 
-**Advantages**
+::: box
+[**Advantages**]{style="color: #2F2F2F"}
 
 - Only the predictive rule needs to be designed, so no prior $\times$ likelihood has to be chosen (or misspecified)
 - Bayesian learning happens by updating the predictive with each new observation, without requiring latent parameters or exchangeability
+- Limits $P_\infty$ can be computed in parallel, reducing computation time
+:::
 
 [Formulate a predictive rule satisfying the martingale property and test it on the observed data]{.then}
 
-**Caveats**
+::: box
+[**Caveats**]{style="color: #2F2F2F"}
 
-- Specifying a sensible predictive rule is often challenging
-- Prior assumptions are still encoded in the initial guess $p_0$ and the choice of update rule $\{p_i, y_{i+1}\} \mapsto p_{i+1}$
+- Specifying and fine-tuning a sensible predictive rule is often challenging
+- Prior assumptions are still encoded in $P_0$ and the update rule $\{P_i, Y_{i+1}\} \mapsto P_{i+1}$
+:::
 
-## Summary - Predictive Bayesian Inference Theory
+## Summary - Predictive Bayesian Inference
+
+::: box
+[**Theoretical Foundations**]{style="color: #2F2F2F"}
 
 - Predictive Bayesian inference treats the missing observations $Y_{n+1:\infty}$ as the source of uncertainty
 - Doob's Theorem: imputing $Y_{n+1:\infty}$ makes $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}]$ a draw from $\pi(\theta \mid y_{1:n})$ for $N \to \infty$
-- The predictive resampling algorithm formalizes how to draw $Y_{n+1:\infty}$
-- If the predictive rule $P_i(y)$ satisfies the martingale property, the martingale posterior is a valid posterior without a prior $\times$ likelihood setup
+- The predictive resampling framework formalizes the procedure of sampling $Y_{n+1:\infty}$
+- A predictive rule $P_i(y)$ satisfying the martingale property produces valid posteriors (martingale posteriors)
+- Martingale posteriors obtain valid posteriors without an explicit prior $\times$ likelihood representation
+:::
+
+::: box
+[**Practical Application**]{style="color: #2F2F2F"}
+
+- Uncertainty quantification for generative models
+:::
 
 [Predictive Bayes focuses on defining predictive rules to get valid posteriors]{.then .fragment}
-
-## Brainstorming
-[Options for the practical example]{.subtitle}
-
-::: {style="font-size: 0.78em; margin-top: 0.4em"}
-|  | **Example** | **Pros** | **Cons** |
-|--|-------|--------|--------|
-| **1** | Bootstrapping / Pólya urn \[1, 6\] | <span class="pm">+ computationally easy</span><span class="pm">+ close to the papers (many of them name it)</span> | <span class="pm">– personally not that interesting</span><span class="pm">– rest of the presentation is already close to the papers</span> |
-| **2** | Copula update as in \[1\], Sections 4.1–4.2 | <span class="pm">+ relevant method for martingale posterior approximation</span><span class="pm">+ focused</span> | <span class="pm">– again close to the Fong et al. paper</span><span class="pm">– in the end shows what was shown before: posteriors can be obtained more cheaply</span><span class="pm">– hyperparameters (e.g. copula bandwidth $\rho$) need to be discussed to some extent</span> |
-| **3** | Copula update for uncertainty quantification of PFNs \[9\] | <span class="pm">+ very interesting</span><span class="pm">+ shows how it is used in an applied domain</span> | <span class="pm">– maybe too convoluted at the end of the talk</span><span class="pm">– students probably don't know PFNs (does someone present topic 7?)</span><span class="pm">– hyperparameters (e.g. copula bandwidth $\rho$) need to be discussed to some extent</span> |
-| **4** | Parametric martingale posterior with score-based updates \[7, 8\] | <span class="pm">+ unrelated to the Fong et al. (2023) paper</span> | <span class="pm">– score-based machinery needs to be introduced</span> |
-| **5** | Variational predictive resampling \[3\] | <span class="pm">+ interesting approach and more practical application (improves variational inference)</span> | <span class="pm">– relies on a.c.i.d. assumptions</span><span class="pm">– variational inference itself needs to be introduced, takes long</span> |
-:::
 
 ## Backup: Predictive Resampling (with predictive densities) {visibility="uncounted"}
 [Original demo: path 1 pauses after 25 observations; hover shows the predictive density]{.subtitle}
