@@ -13,6 +13,8 @@ Each (d, J, n, rep) result is cached, so an interrupted run resumes where it sto
 import argparse
 import os
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")                       # no GUI backend: the macOS one can hang
 import matplotlib.pyplot as plt
 from scipy.stats import norm
 from sklearn.preprocessing import SplineTransformer
@@ -154,7 +156,7 @@ for ax in axes[1]:
 axes[0, 0].legend(fontsize=7, loc="lower right")
 fig.suptitle(f"90% credible intervals for the median  ({args.reps} datasets, "
              f"{args.n_test} test points, " + r"$\tau^2$" + f" = {args.tau2:g}, B = {args.B}, N = {args.T})", fontsize=10)
-fig.supxlabel("Training set size", fontsize=10)
+fig.supxlabel("Context set size", fontsize=10)
 fig.tight_layout()
 out = os.path.join(args.outdir, "figure2.png")
 fig.savefig(out, dpi=200, bbox_inches="tight")

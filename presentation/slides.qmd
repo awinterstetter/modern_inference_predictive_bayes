@@ -476,6 +476,52 @@ $\Rightarrow$ resulting martingale posterior is a valid posterior \[1, 5\]
 
 Practical applications of predictive Bayesian inference
 
+## What drives the width of a generated PPD?
+[Noise in the observations $y$ and model uncertainty in approximating the true $p(y \mid x)$]{.subtitle}
+
+- A black-box model (here: a PFN) generates a PPD $p(y \mid x, \mathcal{D})$
+
+![](resources/ppd_point.png){.nostretch width=50% fig-align="center"}
+
+::: {style="margin-top: -0.8em"}
+- Generated PPD mixes observation noise and model uncertainty \[10\]
+
+[PPD alone cannot identify model uncertainty \[9\]]{.then .fragment}
+:::
+
+## How can we identify model uncertainty?
+[Martingale posterior on top of the generated PPD \[9\]]{.subtitle}
+
+::: {.incremental}
+(1) Start with the initial predictive distribution $P_0(y \mid x)$ from the black-box model
+
+(2) Sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update, for $i = 1, \dots, N$:
+
+    $$
+    P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smooth bump at new draw } Y_i}
+    $$
+
+    For $N \to \infty$ this yields a limit $P_\infty(y \mid x)$, a plausible realization of $P(y \mid x)$
+
+(3) Summarize $P_\infty(y \mid x)$ with a statistic $\theta$ (here: the median)
+
+(4) By repeating steps (2) and (3) $B$ times, we get a distribution of $\theta$s
+:::
+
+[Martingale posterior of $\theta$ quantifies the model's uncertainty about the true $P(y \mid x)$]{.then .fragment}
+
+## Approximate credible intervals using the martingale posterior
+[90% credible intervals for the median, one simulated dataset ($n = 200$): Optimal (true model known) vs. martingale posterior on TabICL \[9\]]{.subtitle}
+
+![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
+
+::: {.incremental style="margin-top: -0.6em"}
+- Credible intervals cover the true median in ~90% of cases
+- They are wider to compensate for the biased estimation of the black-box model
+:::
+
+[Martingale posteriors can do uncertainty quantification for black-box models without relying on a prior $\times$ likelihood setup]{.then .fragment}
+
 ## Practical Implications of Predictive Bayes
 
 **Advantages**
@@ -490,6 +536,15 @@ Practical applications of predictive Bayesian inference
 - Specifying a sensible predictive rule is often challenging
 - Prior assumptions are still encoded in the initial guess $p_0$ and the choice of update rule $\{p_i, y_{i+1}\} \mapsto p_{i+1}$
 
+## Summary - Predictive Bayesian Inference Theory
+
+- Predictive Bayesian inference treats the missing observations $Y_{n+1:\infty}$ as the source of uncertainty
+- Doob's Theorem: imputing $Y_{n+1:\infty}$ makes $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}]$ a draw from $\pi(\theta \mid y_{1:n})$ for $N \to \infty$
+- The predictive resampling algorithm formalizes how to draw $Y_{n+1:\infty}$
+- If the predictive rule $P_i(y)$ satisfies the martingale property, the martingale posterior is a valid posterior without a prior $\times$ likelihood setup
+
+[Predictive Bayes focuses on defining predictive rules to get valid posteriors]{.then .fragment}
+
 ## Brainstorming
 [Options for the practical example]{.subtitle}
 
@@ -503,14 +558,6 @@ Practical applications of predictive Bayesian inference
 | **5** | Variational predictive resampling \[3\] | <span class="pm">+ interesting approach and more practical application (improves variational inference)</span> | <span class="pm">– relies on a.c.i.d. assumptions</span><span class="pm">– variational inference itself needs to be introduced, takes long</span> |
 :::
 
-## Notes & Questions
-
-- Is the theory part too dense?
-- Does reusing one running example (slides 9, 13, 19) feel repetitive?
-- Should parametric update rules (score-based martingale posteriors \[7, 8\]) be covered as well?
-- Should the generalization from exchangeable to c.i.d. sequences get more emphasis?
-
-# What are the implications?
 ## Backup: Predictive Resampling (with predictive densities) {visibility="uncounted"}
 [Original demo: path 1 pauses after 25 observations; hover shows the predictive density]{.subtitle}
 
@@ -587,4 +634,6 @@ $$
 \[8\] Fong, E. & Yiu, A. (2026). Asymptotics for a class of parametric martingale posteriors. *Biometrika*. arXiv:2410.17692.
 
 \[9\] Nagler, T. & Rügamer, D. Uncertainty quantification for prior-data fitted networks using martingale posteriors. *arXiv:2505.11325*.
+
+\[10\] Hüllermeier, E. & Waegeman, W. (2021). Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods. *Machine Learning*, 110(3), 457–506.
 :::
