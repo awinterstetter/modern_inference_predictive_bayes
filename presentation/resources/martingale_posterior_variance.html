@@ -28,8 +28,6 @@
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 32px; }
   h1 { font-size: 1.3rem; margin: 0 0 4px; }
-  .memo { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 4px; }
-  .memo b { color: var(--fg); font-weight: 600; }
   .sub { color: var(--fg); margin: 0 0 12px; font-size: 1rem; line-height: 1.7; }
   .sub .src { font-size: 0.85rem; margin-bottom: 6px; }
   .spec { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; row-gap: 4px; align-items: baseline; }
@@ -118,7 +116,6 @@
 <body>
 <main>
   <div class="sub">
-    <div class="memo"><b>What this example illustrates:</b> the parameter need not be the mean of the data. Here $\theta = \sigma^2$ is the variance; $\bar\theta_i = E[\sigma^2 \mid y_{1:i}]$ is its posterior mean, which converges on every path (Doob), and the limits are distributed as $\pi(\sigma^2 \mid y_{1:n})$.</div>
     <div>$Y \mid \sigma^2 \sim \mathcal N(0, \sigma^2), \quad \sigma^2 \sim \mathrm{IG}(3, 2)$</div>
     <div>$a_i = 3 + i/2, \quad b_i = 2 + \tfrac12\sum_{j \le i} y_j^2, \quad \bar\theta_i = b_i/(a_i - 1)$</div>
     <div>$Y_{i+1} \sim t_{2a_i}(0,\, b_i/a_i), \quad i = n, \dots, N-1$</div>

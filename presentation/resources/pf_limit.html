@@ -39,13 +39,15 @@
 // resampled paths of the Bayesian update (same model and data as martingale_posterior.html):
 //   P_N = N(thetaBar_N, 1 + 1/(N+1)),  F_N = empirical CDF of y_{1:n} and the imputed y_{n+1:N}.
 // Steps: N = 10, 11, 50, 5000 on path 1; then three paths at N = 5000 (different limits);
-// then theta(F_inf) = mean of each limit; then theta(F_inf) over b = 1..10, 1..100, 1..1000 paths -> histogram = Pi_inf.
+// then theta(F_inf) = mean of each limit; then theta(F_inf) over b = 1..10, 1..100, 1..1000 paths -> histogram = Pi_inf;
+// last step: a second statistic on the same limits, the 90% quantile theta(F) = F^{-1}(0.9).
 // With ?steps the deck drives the step via postMessage({mpStep: k}); otherwise click / Next / arrows.
 (() => {
   const STEPS = /[?&#]steps\b/.test(location.search + location.hash);
   if (STEPS) document.documentElement.classList.add('steps');
-  const n = 10, NMAX = 5000, HORIZONS = [10, 11, 50, 5000], BSTAGES = [10, 100, 5000], LAST = 8, B = 5000;
-  const ONE = HORIZONS.length - 1, THREE = ONE + 1, THETA = ONE + 2, HIST = ONE + 3;   // step indices
+  const n = 10, NMAX = 5000, HORIZONS = [10, 11, 50, 5000], BSTAGES = [10, 100, 5000], LAST = 9, B = 5000;
+  const ONE = HORIZONS.length - 1, THREE = ONE + 1, THETA = ONE + 2, HIST = ONE + 3, QUANT = HIST + 3;   // step indices
+  const Z90 = 1.2815515655446004;   // standard normal 0.9 quantile
   function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   let rng = mulberry32(7);
@@ -195,7 +197,7 @@
 
     // theta(F_inf) = mean of each limit, dropped onto the y axis
     const ths = paths.map(thetaOf);
-    if (step >= THETA) show.forEach(k => {
+    if (step >= THETA && step < QUANT - 1) show.forEach(k => {   // hidden from the full histogram (b = 1..5000) on
       const c = col(COLS[k]), t = ths[k], yTop = step >= HIST ? L.y1 : Y(predCdf(paths[k], N)(t));
       ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(X(t), yTop); ctx.lineTo(X(t), L.y1); ctx.stroke(); ctx.setLineDash([]);
@@ -216,14 +218,20 @@
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      const lo = post.m - 4 * post.s, w = post.s / 4, nb = 32, cnt = new Array(nb).fill(0);
-      d.forEach(v => { const j = Math.floor((v - lo) / w); if (j >= 0 && j < nb) cnt[j]++; });
-      const hs = 0.42 * post.s * Math.sqrt(2 * Math.PI);   // analytic peak -> 0.42 of the panel height (stays below the 0.5 line)
-      const green = col('--green');
-      ctx.beginPath(); ctx.moveTo(X(lo), Y(0));
-      cnt.forEach((c, j) => { const h = Y(hs * c / (B * w)); ctx.lineTo(X(lo + j * w), h); ctx.lineTo(X(lo + (j + 1) * w), h); });
-      ctx.lineTo(X(lo + nb * w), Y(0)); ctx.closePath();
-      ctx.fillStyle = 'rgba(0, 136, 58, 0.16)'; ctx.fill(); ctx.strokeStyle = green; ctx.lineWidth = 1.6; ctx.stroke();
+      const hist = (vals, centre, fill, stroke) => {
+        const lo = centre - 4 * post.s, w = post.s / 4, nb = 32, cnt = new Array(nb).fill(0);
+        vals.forEach(v => { const j = Math.floor((v - lo) / w); if (j >= 0 && j < nb) cnt[j]++; });
+        const hs = 0.42 * post.s * Math.sqrt(2 * Math.PI);   // analytic peak -> 0.42 of the panel height (stays below the 0.5 line)
+        ctx.beginPath(); ctx.moveTo(X(lo), Y(0));
+        cnt.forEach((c, j) => { const h = Y(hs * c / (B * w)); ctx.lineTo(X(lo + j * w), h); ctx.lineTo(X(lo + (j + 1) * w), h); });
+        ctx.lineTo(X(lo + nb * w), Y(0)); ctx.closePath();
+        ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; ctx.stroke();
+      };
+      if (step >= QUANT) ctx.globalAlpha = 0.35;   // mean histogram stays visible for comparison
+      hist(d, post.m, 'rgba(0, 136, 58, 0.16)', col('--green'));
+      ctx.globalAlpha = 1;
+      // 90% quantile of each limit N(theta_b, S2INF): theta_b + z_0.9 * sd
+      if (step >= QUANT) hist(d.map(v => v + Z90 * Math.sqrt(S2INF)), post.m + Z90 * Math.sqrt(S2INF), 'rgba(47, 109, 181, 0.18)', col('--blue'));
       const mean = d.reduce((a, b) => a + b, 0) / nd, sd = Math.sqrt(d.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, nd - 1));
       dstats = { mean, sd, nd };
     }
@@ -235,6 +243,13 @@
       ctx.setLineDash([]); ctx.globalAlpha = 1;
       ctx.font = 'bold 17px Arial, Helvetica, sans-serif'; ctx.fillStyle = fg; ctx.textAlign = 'right';
       ctx.fillText('0.5', L.x0 - 8, Y(0.5) + 6);
+      if (step >= QUANT) {
+        const blue = col('--blue');
+        ctx.strokeStyle = blue; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.85; ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(L.x0, Y(0.9)); ctx.lineTo(L.x1, Y(0.9)); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+        ctx.fillStyle = blue; ctx.fillText('0.9', L.x0 - 8, Y(0.9) + 6);
+      }
       if (step >= HIST) {
         const d = thetaDraws().slice(0, bShown);
         ctx.fillStyle = muted; ctx.globalAlpha = Math.max(0.08, Math.min(0.8, 8 / d.length));
@@ -255,6 +270,10 @@
     else if (step === THREE) legend = '';
     else if (step === THETA) legend = `${tex('\\theta(F) = \\int y \\, dF(y)')}<br><br>` +
       show.map(k => `<span style="color:${col(COLS[k])}">${tex('\\theta(F_\\infty^{(' + (k + 1) + ')})')} = ${ths[k].toFixed(2)}</span>`).join('<br>');
+    else if (step >= QUANT) legend =
+      `<span class="sw" style="border-color:${muted}; opacity:0.5"></span>limits ${tex('F_\\infty^{(b)}')}<br><br>` +
+      `<span style="color:${col('--green')}; opacity:0.6">${tex('\\theta(F) = \\int y \\, dF(y)')}</span><br>` +
+      `<span style="color:${col('--blue')}">${tex('\\theta(F) = F^{-1}(0.9)')}</span>`;
     else legend =
       `<span class="sw" style="border-color:${muted}; opacity:0.5"></span>limits ${tex('F_\\infty^{(b)}')}`;
     lab('leg', legend, L.x1 + 30, (L.y0 + L.y1) / 2, 0, -50);
@@ -264,14 +283,14 @@
   }
   const go = k => {
     step = Math.max(0, Math.min(LAST, k));
-    bShown = step >= HIST ? BSTAGES[step - HIST] : B;
+    bShown = step >= HIST ? BSTAGES[Math.min(step - HIST, BSTAGES.length - 1)] : B;
     draw();
   };
   if (STEPS) window.addEventListener('message', e => { const k = e.data && e.data.mpStep; if (Number.isInteger(k)) go(k); });
   else {
     cv.addEventListener('click', () => go(step + 1)); nextBtn.addEventListener('click', () => go(step + 1)); backBtn.addEventListener('click', () => go(step - 1));
     document.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); go(step + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); } });
-    const m = /[?&]step=(\d)/.exec(location.search); if (m) { step = +m[1]; bShown = step >= HIST ? BSTAGES[step - HIST] : B; }
+    const m = /[?&]step=(\d)/.exec(location.search); if (m) { step = +m[1]; bShown = step >= HIST ? BSTAGES[Math.min(step - HIST, BSTAGES.length - 1)] : B; }
   }
   window.addEventListener('resize', layout);
   if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(cv);

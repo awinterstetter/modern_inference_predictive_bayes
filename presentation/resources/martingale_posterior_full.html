@@ -28,8 +28,6 @@
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 32px; }
   h1 { font-size: 1.3rem; margin: 0 0 4px; }
-  .memo { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 4px; }
-  .memo b { color: var(--fg); font-weight: 600; }
   .sub { color: var(--fg); margin: 0 0 12px; font-size: 1rem; line-height: 1.7; }
   .sub .src { font-size: 0.85rem; margin-bottom: 6px; }
   .spec { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; row-gap: 4px; align-items: baseline; }
@@ -109,8 +107,6 @@
 <body>
 <main>
   <div class="sub">
-    <div class="memo"><b>What this example illustrates:</b> using the Bayesian posterior predictive as the update rule, predictive resampling recovers the Bayesian posterior. Each path $\bar\theta_i$ is a martingale and converges (Doob), and the limits are distributed as $\pi(\theta \mid y_{1:n})$. The mean stays at $\bar\theta_n$; the resampling produces the spread.</div>
-    <div class="memo"><b>How this illustration fits the big picture:</b> here the update rule is the Bayesian posterior predictive. Next we drop the prior–likelihood setup and ask which update rules still work: any rule whose predictive is a martingale (c.i.d.), e.g. copula updates or the Bayesian bootstrap, again gives converging paths and hence a (martingale) posterior.</div>
     <div>$Y \sim \mathcal N(\theta, 1), \quad \theta \sim \mathcal N(0,1)$</div>
     <div>$n = 10, \quad \theta_0 = 2$</div>
     <div>$\bar\theta_n = \frac{1}{n+1}\sum_{j=1}^n y_j, \quad \bar\sigma_n^2 = \frac{1}{n+1}$</div>
