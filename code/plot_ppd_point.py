@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from scipy.stats import gaussian_kde
 
 p = argparse.ArgumentParser()
-p.add_argument("--npz", default="output/ppd_tabicl_999.npz", help="output of make_ppd.py")
+p.add_argument("--npz", default="output/ppd_tabicl_999_x1.npz", help="output of make_ppd.py (e.g. --n-alphas 999 --x-test 1.0)")
 p.add_argument("--x", type=float, default=1.0, help="query point (nearest test point is used)")
 p.add_argument("--bw", type=float, default=None, help="KDE bandwidth factor (default: Scott's rule)")
 p.add_argument("--out", default="presentation/resources/ppd_point.png")
@@ -31,7 +31,7 @@ ax.plot(y_grid, dens, color="C0", lw=2)
 band = (y_grid >= lo) & (y_grid <= hi)
 ax.fill_between(y_grid[band], dens[band], color="C0", alpha=0.2, lw=0, label="90% of the PPD")
 ax.set_xlabel("y")
-ax.set_ylabel(rf"$p(y \mid x = {x_test[j]:.1f}, \mathcal{{D}})$")
+ax.set_ylabel(rf"$p(y \mid x = {round(x_test[j], 1):g}, \mathcal{{D}})$")
 ax.set_xlim(y_grid[0], y_grid[-1])
 ax.set_ylim(bottom=0)
 ax.spines[["top", "right"]].set_visible(False)

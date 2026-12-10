@@ -34,72 +34,37 @@
   <div class="plot"><canvas id="c"></canvas><div id="ov"></div></div>
   <div class="bar"><span id="stats"></span><span><button id="back">Back</button> <button id="next">Next</button></span></div>
 </main>
+<script src="pf_limit_data.js"></script>
 <script>
 // Predictive P_N (smooth) vs empirical distribution F_N of the completed data (steps), along
-// resampled paths of the Bayesian update (same model and data as martingale_posterior.html):
-//   P_N = N(thetaBar_N, 1 + 1/(N+1)),  F_N = empirical CDF of y_{1:n} and the imputed y_{n+1:N}.
+// resampled paths of the copula update of Fong et al. (2023), precomputed by make_pf_limit_data.py:
+//   P_i(y) = (1 - a_i) P_{i-1}(y) + a_i H_rho(P_{i-1}(y), P_{i-1}(Y_i)),  a_i = (2 - 1/i) / (i + 1),
+//   P_0 = N(0, 2) updated with the same n = 10 observations as martingale_posterior.html.
 // Steps: N = 10, 11, 50, 5000 on path 1; then three paths at N = 5000 (different limits);
-// then theta(F_inf) = mean of each limit; then theta(F_inf) over b = 1..10, 1..100, 1..1000 paths -> histogram = Pi_inf;
+// then theta(F_inf) = median of each limit; then theta(F_inf) over b = 1..10, 1..100, 1..B paths -> histogram = Pi_inf;
 // last step: a second statistic on the same limits, the 90% quantile theta(F) = F^{-1}(0.9).
 // With ?steps the deck drives the step via postMessage({mpStep: k}); otherwise click / Next / arrows.
 (() => {
   const STEPS = /[?&#]steps\b/.test(location.search + location.hash);
   if (STEPS) document.documentElement.classList.add('steps');
-  const n = 10, NMAX = 5000, HORIZONS = [10, 11, 50, 5000], BSTAGES = [10, 100, 5000], LAST = 9, B = 5000;
+  const D = window.PF_DATA, n = D.n, NMAX = D.nmax, B = D.B, RHO = D.rho;
+  const HORIZONS = [10, 11, 50, NMAX], BSTAGES = [10, 100, B], LAST = 9;
   const ONE = HORIZONS.length - 1, THREE = ONE + 1, THETA = ONE + 2, HIST = ONE + 3, QUANT = HIST + 3;   // step indices
-  const Z90 = 1.2815515655446004;   // standard normal 0.9 quantile
-  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  let rng = mulberry32(7);
-  const randn = () => { let u = 0; while (u === 0) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); };
-  const y = Array.from({ length: n }, () => 2 + randn());
-  const shift = (1.84 * (n + 1) - y.reduce((a, b) => a + b, 0)) / n;
-  for (let i = 0; i < n; i++) y[i] += shift;
-  const S0 = y.reduce((a, b) => a + b, 0);
-
-  // Update rule (same form as cid_rates.html):
-  //   P_i = N(thetaBar_i, s_i^2),  thetaBar_{k} = thetaBar_{k-1} + a_k (Y_k - thetaBar_{k-1}),  s_k^2 = s_{k-1}^2 (1 - a_k^2)
-  //   Bayesian rate a_k = 1 / (k + 1): exactly the posterior predictive N(thetaBar_k, 1 + 1/(k+1)).
-  //   (Non-Bayesian c.i.d. alternative from Fong et al.: a_k = (2 - 1/k) / (k + 1).)
-  const rate = k => 1 / (k + 1);
-  const TH0 = S0 / (n + 1), S20 = 1 + 1 / (n + 1);   // P_n: the Bayesian posterior predictive as starting point
-  function makePath(seed) {
-    rng = mulberry32(seed);
-    const ys = y.slice(), th = [TH0], s2 = [S20]; let t = TH0, v = S20;
-    for (let i = n; i < NMAX; i++) {
-      const yn = t + Math.sqrt(v) * randn(), a = rate(i + 1);
-      ys.push(yn); t += a * (yn - t); v *= 1 - a * a; th.push(t); s2.push(v);
-    }
-    return { ys, th, s2 };   // th[k], s2[k] = predictive mean / variance after n + k observations
-  }
-  const paths = [makePath(31542), makePath(39769), makePath(51217)];
+  const GRID = D.grid, GRIDL = D.gridL;
+  // linear interpolation of a CDF stored on GRID, and its inverse
+  const interp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    let lo = 0, hi = xs.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; }
+    return ys[lo] + (ys[hi] - ys[lo]) * (x - xs[lo]) / (xs[hi] - xs[lo]); };
+  const paths = D.paths;
   const COLS = ['--green', '--orange', '--blue'];
-  // theta(F) = mean of F; for the completed data F_N this is the sample mean of y_{1:N}
-  const thetaOf = p => p.ys.reduce((a, b) => a + b, 0) / p.ys.length;
-  let S2INF = S20; for (let k = n + 1; k <= NMAX; k++) S2INF *= 1 - rate(k) ** 2;   // variance of the limit P_inf
-  const post = { m: TH0, s: Math.sqrt(S20 - S2INF) };   // thetaBar_inf ~ N(thetaBar_n, s_n^2 - s_inf^2): sets the histogram scale
-  // theta(F_N^{(b)}) for b = 1..B; b = 1, 2, 3 are the three highlighted paths. Computed on first use.
-  let draws = null, bShown = B;
-  // B = 10000 paths x 5000 steps is heavy: compute in the background in chunks after load,
-  // and finish synchronously only if a histogram step is reached before that.
-  let bDone = 3;
-  function drawChunk(upTo) {
-    if (!draws) draws = paths.map(thetaOf);
-    for (; bDone < Math.min(upTo, B); bDone++) {
-      const b = bDone; rng = mulberry32(100003 + 7919 * b); let S = S0, t = TH0, v = S20;
-      for (let i = n; i < NMAX; i++) { const yn = t + Math.sqrt(v) * randn(), a = rate(i + 1); S += yn; t += a * (yn - t); v *= 1 - a * a; }
-      draws.push(S / NMAX);
-    }
-  }
-  function thetaDraws() { if (bDone < B) drawChunk(B); return draws; }
-  function bgDraws() { if (bDone >= B) return; drawChunk(bDone + 250); setTimeout(bgDraws, 0); }
-  setTimeout(bgDraws, 300);
-
-  // normal CDF (Abramowitz-Stegun erf approximation)
-  const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
-    return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
-  const Phi = (x, m, s) => 0.5 * (1 + erf((x - m) / (s * Math.SQRT2)));
-  const predCdf = (p, N) => { const m = p.th[N - n], s = Math.sqrt(p.s2[N - n]); return x => Phi(x, m, s); };
+  // theta(F) = median of F; for the limit, P_inf and F_inf coincide (c.i.d.)
+  const thetaOf = p => interp(0.5, p.P[NMAX], GRID);
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+  const sdv = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
+  const post = { m: mean(D.med), s: sdv(D.med) }, postQ = { m: mean(D.q90), s: sdv(D.q90) };   // sets the histogram scale
+  let bShown = B;
+  const thetaDraws = () => D.med;
+  const predCdf = (p, N) => { const P = p.P[N]; return x => interp(x, GRID, P); };
   const ecdf = (p, N) => p.ys.slice(0, N).sort((a, b) => a - b);
 
   const cv = document.getElementById('c'), ctx = cv.getContext('2d'), ov = document.getElementById('ov');
@@ -195,7 +160,7 @@
       }
     }
 
-    // theta(F_inf) = mean of each limit, dropped onto the y axis
+    // theta(F_inf) = median of each limit, dropped onto the y axis
     const ths = paths.map(thetaOf);
     if (step >= THETA && step < QUANT - 1) show.forEach(k => {   // hidden from the full histogram (b = 1..5000) on
       const c = col(COLS[k]), t = ths[k], yTop = step >= HIST ? L.y1 : Y(predCdf(paths[k], N)(t));
@@ -209,34 +174,33 @@
     let dstats = null;
     if (step >= HIST) {
       const d = thetaDraws().slice(0, bShown), nd = d.length;
-      // every limit F_inf^{(b)} for b <= bShown (approx. N(theta_b, 1) at N = 5000), faint grey
-      ctx.strokeStyle = muted; ctx.lineWidth = 1; const nc = nd;   // every limit F_inf^{(b)} is drawn
-      ctx.globalAlpha = nc > 1000 ? 0.016 : Math.max(0.02, Math.min(0.5, 6 / nc));
+      // limits F_inf^{(b)} for b <= bShown (at most the stored D.curves), faint grey
+      ctx.strokeStyle = muted; ctx.lineWidth = 1; const nc = Math.min(nd, D.curves.length);
+      ctx.globalAlpha = nc >= 1000 ? 0.025 : Math.max(0.02, Math.min(0.5, 6 / nc));
       for (let b = 3; b < nc; b++) {
-        ctx.beginPath();
-        for (let g = 0; g <= 60; g++) { const v = XLO + (XHI - XLO) * g / 60, yy = Y(Phi(v, d[b], Math.sqrt(S2INF))); g ? ctx.lineTo(X(v), yy) : ctx.moveTo(X(v), yy); }
+        ctx.beginPath(); const c = D.curves[b];
+        for (let g = 0; g < GRIDL.length; g++) { const yy = Y(c[g] / 1000); g ? ctx.lineTo(X(GRIDL[g]), yy) : ctx.moveTo(X(GRIDL[g]), yy); }
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      const hist = (vals, centre, fill, stroke) => {
-        const lo = centre - 4 * post.s, w = post.s / 4, nb = 32, cnt = new Array(nb).fill(0);
+      const hist = (vals, ps, fill, stroke) => {
+        const lo = ps.m - 4 * ps.s, w = ps.s / 4, nb = 32, cnt = new Array(nb).fill(0);
         vals.forEach(v => { const j = Math.floor((v - lo) / w); if (j >= 0 && j < nb) cnt[j]++; });
-        const hs = 0.42 * post.s * Math.sqrt(2 * Math.PI);   // analytic peak -> 0.42 of the panel height (stays below the 0.5 line)
+        const hs = 0.38 * ps.s * Math.sqrt(2 * Math.PI);   // normal-approx. peak -> 0.38 of the panel height (stays below the 0.5 line)
         ctx.beginPath(); ctx.moveTo(X(lo), Y(0));
         cnt.forEach((c, j) => { const h = Y(hs * c / (B * w)); ctx.lineTo(X(lo + j * w), h); ctx.lineTo(X(lo + (j + 1) * w), h); });
         ctx.lineTo(X(lo + nb * w), Y(0)); ctx.closePath();
         ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.6; ctx.stroke();
       };
       if (step >= QUANT) ctx.globalAlpha = 0.35;   // mean histogram stays visible for comparison
-      hist(d, post.m, 'rgba(0, 136, 58, 0.16)', col('--green'));
+      hist(d, post, 'rgba(0, 136, 58, 0.16)', col('--green'));
       ctx.globalAlpha = 1;
-      // 90% quantile of each limit N(theta_b, S2INF): theta_b + z_0.9 * sd
-      if (step >= QUANT) hist(d.map(v => v + Z90 * Math.sqrt(S2INF)), post.m + Z90 * Math.sqrt(S2INF), 'rgba(47, 109, 181, 0.18)', col('--blue'));
-      const mean = d.reduce((a, b) => a + b, 0) / nd, sd = Math.sqrt(d.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, nd - 1));
-      dstats = { mean, sd, nd };
+      // 90% quantile of each limit, F_inf^{(b)}^{-1}(0.9)
+      if (step >= QUANT) hist(D.q90.slice(0, bShown), postQ, 'rgba(47, 109, 181, 0.18)', col('--blue'));
+      dstats = { nd };
     }
 
-    // highlight the 0.5 level: each limit crosses it at its centre theta(F_inf) (mean = median for these limits)
+    // highlight the 0.5 level: each limit crosses it at its median theta(F_inf)
     if (step >= THETA) {
       ctx.strokeStyle = fg; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.75; ctx.setLineDash([7, 5]);
       ctx.beginPath(); ctx.moveTo(L.x0, Y(0.5)); ctx.lineTo(L.x1, Y(0.5)); ctx.stroke();
@@ -261,18 +225,18 @@
 
     lab('N', tex(N === n ? 'N = n = ' + N : N === n + 1 ? 'N = n + 1 = ' + N : 'N = ' + N), L.x1 + 30, L.y0, 0, 0, 'big');
     if (step >= THREE) lab('b', tex(step >= HIST ? 'b = 1, \\dots, ' + bShown : 'b = 1, 2, 3'), L.x1 + 30, L.y0 + 42, 0, 0, 'big');
-    if (step <= ONE) legend = `<span class="sw" style="border-color:${col('--green')}"></span>predictive ${tex('P_N')} (next point)<br>` +
+    if (step <= ONE) legend = `<span class="sw" style="border-color:${col('--green')}"></span>predictive ${tex('P_N')} (copula update, ${tex('\\rho = ' + RHO)})<br>` +
       `<span class="sw step" style="border-color:${fg}"></span>empirical ${tex('F_N')} (completed data)` +
       `<br><br><span style="display:inline-block; width:26px; margin-right:8px; text-align:center; font-weight:700">|</span>observed ${tex('y_{1:n}')}` +
       (!early ? `<br><span style="display:inline-block; width:26px; margin-right:8px; text-align:center; color:#A9A7A0">|</span>imputed ${tex('Y_{n+1:N}')}` : '') +
       (early && N > n ? `<br><span style="display:inline-block; width:26px; margin-right:8px; text-align:center; color:#A9A7A0">●</span>sampled ${tex('Y_{' + N + '} \\sim P_{' + (N - 1) + '}')}` +
         `<br><span class="sw" style="border-color:${col('--green')}; border-top-style:dashed; opacity:0.55"></span>previous ${tex('P_{' + (N - 1) + '}')}` : '');
     else if (step === THREE) legend = '';
-    else if (step === THETA) legend = `${tex('\\theta(F) = \\int y \\, dF(y)')}<br><br>` +
+    else if (step === THETA) legend = `${tex('\\theta(F) = F^{-1}(0.5)')}<br><br>` +
       show.map(k => `<span style="color:${col(COLS[k])}">${tex('\\theta(F_\\infty^{(' + (k + 1) + ')})')} = ${ths[k].toFixed(2)}</span>`).join('<br>');
     else if (step >= QUANT) legend =
       `<span class="sw" style="border-color:${muted}; opacity:0.5"></span>limits ${tex('F_\\infty^{(b)}')}<br><br>` +
-      `<span style="color:${col('--green')}; opacity:0.6">${tex('\\theta(F) = \\int y \\, dF(y)')}</span><br>` +
+      `<span style="color:${col('--green')}; opacity:0.6">${tex('\\theta(F) = F^{-1}(0.5)')}</span><br>` +
       `<span style="color:${col('--blue')}">${tex('\\theta(F) = F^{-1}(0.9)')}</span>`;
     else legend =
       `<span class="sw" style="border-color:${muted}; opacity:0.5"></span>limits ${tex('F_\\infty^{(b)}')}`;
