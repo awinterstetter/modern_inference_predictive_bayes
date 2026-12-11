@@ -283,7 +283,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 <!-- step 1: prior x likelihood (left) -->
 ::: {}
 $$
-{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior} \\ \textcolor{#8C8C8C}{\text{(for the imputed data)}}}}}\, d\theta}
+{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
 \phantom{{\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
 {\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
@@ -294,7 +294,7 @@ $$
 <!-- step 3: predictive rule (right) -->
 ::: {.fragment fragment-index="3"}
 $$
-\phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior} \\ \textcolor{#8C8C8C}{\text{(for the imputed data)}}}}}\, d\theta}
+\phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
 {\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}}
@@ -305,7 +305,7 @@ $$
 <!-- step 4: joint = chain rule -->
 ::: {.fragment fragment-index="4"}
 $$
-\phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior} \\ \textcolor{#8C8C8C}{\text{(for the imputed data)}}}}}\, d\theta}
+\phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}}
 {\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
@@ -316,7 +316,7 @@ $$
 <!-- step 5: de Finetti (exchangeable) = -->
 ::: {.fragment fragment-index="5"}
 $$
-\phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior} \\ \textcolor{#8C8C8C}{\text{(for the imputed data)}}}}}\, d\theta}}
+\phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
 \phantom{{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
@@ -504,14 +504,14 @@ $$
 Practical applications of predictive Bayesian inference
 
 ## What drives the width of a generated PPD?
-[Noise in the observations $y$ and model uncertainty in approximating the true $p(y \mid x)$]{.subtitle}
+[Noise in the observations $y$ and model uncertainty]{.subtitle}
 
-- A black-box model (here: a PFN) generates a PPD $p(y \mid x, \mathcal{D})$
+- Generative model (TabICL \[7\]) outputs a posterior predictive density (PPD) for $y$ given $x$
 
 ![](resources/ppd_point.png){.nostretch width=50% fig-align="center"}
 
 ::: {style="margin-top: -0.8em"}
-- Generated PPD mixes observation noise and model uncertainty \[7\]
+- Generated PPD mixes observation noise in $y$ and model uncertainty in approximating $p(y \mid x)$ \[6\]
 
 [PPD alone cannot identify model uncertainty \[6\]]{.then .fragment}
 :::
@@ -519,8 +519,8 @@ Practical applications of predictive Bayesian inference
 ## How can we identify model uncertainty?
 [Martingale posterior on top of the generated PPD \[6\]]{.subtitle}
 
-::: {.incremental}
-(1) Start with the initial predictive distribution $P_0(y \mid x)$ from the black-box model
+::: {.incremental style="margin-top: 2.2em; padding-left: 0.6em"}
+(1) Start with the initial PPD $P_0(y \mid x)$ from the black-box model
 
 (2) Repeatedly sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update predictive:
 
@@ -532,10 +532,10 @@ Practical applications of predictive Bayesian inference
 
 (3) Summarize $P_\infty(y \mid x)$ with a statistic $\theta$ (here: the median)
 
-(4) By repeating steps (2) and (3) $B$ times, we get a distribution of $\theta$s
+(4) By repeating steps 2 and 3 $B$ times, we get $\theta^{(1)}, \dots, \theta^{(B)}$, approximate draws from $\Pi_\infty(\theta_\infty \mid x, \mathcal D)$
 :::
 
-[Martingale posterior quantifies model uncertainty by measuring how much $\theta$ varies across runs]{.then .fragment}
+[Martingale posterior quantifies model uncertainty by measuring how much $\theta$ varies across runs]{.then .fragment style="margin-top: 1.2em"}
 
 ## Credible intervals based on the martingale posterior
 [90% credible intervals for the median, one simulated dataset ($n = 200$): Optimal (true model known) vs. martingale posterior on TabICL \[6\]]{.subtitle}
@@ -551,6 +551,7 @@ Practical applications of predictive Bayesian inference
 
 ## Discussion & Limitations
 
+:::: {style="padding-top: 0.9em"}
 ::: box
 [**Advantages**]{style="color: #2F2F2F"}
 
@@ -559,17 +560,17 @@ Practical applications of predictive Bayesian inference
 - Limits $P_\infty$ can be computed in parallel, reducing computation time
 :::
 
-[Formulate a predictive rule satisfying the martingale property and test it on the observed data]{.then}
-
 ::: box
 [**Caveats**]{style="color: #2F2F2F"}
 
 - Specifying and fine-tuning a sensible predictive rule is often challenging
 - Prior assumptions are still encoded in $P_0$ and the update rule $\{P_i, Y_{i+1}\} \mapsto P_{i+1}$
 :::
+::::
 
 ## Summary - Predictive Bayesian Inference
 
+:::: {style="padding-top: 0.9em"}
 ::: box
 [**Theoretical Foundations**]{style="color: #2F2F2F"}
 
@@ -585,6 +586,7 @@ Practical applications of predictive Bayesian inference
 
 - Uncertainty quantification for generative models
 :::
+::::
 
 [Predictive Bayes focuses on defining predictive rules to get valid posteriors]{.then .fragment}
 
@@ -644,6 +646,22 @@ $$
 ## Backup: The martingale property is sufficient, but not necessary {visibility="uncounted"}
 
 
+## Backup: Bayesian additive spline model ("Optimal") {visibility="uncounted"}
+[Data-generating model and exact posterior behind the "Optimal" credible intervals \[6\]]{.subtitle}
+
+- **Model:** $y_i = f(x_i) + \varepsilon_i$, with $f(x) = b(x)^\top \theta$, where $b(x) \in \mathbb{R}^{20}$ is a cubic B-spline basis and $x_i \sim \mathcal U(-2.5, 2.5)$
+
+::: box
+- **Prior:** $\theta \sim \mathcal N(0,\, \tau^2 I)$, with $\tau^2 = 2$
+- **Likelihood:** $y \mid X, \theta \sim \mathcal N(B\theta,\, \sigma^2 I)$, with $\sigma^2 = 1$ and $B = [b(x_1), \dots, b(x_n)]^\top$
+- **Posterior:** $\theta \mid \mathcal D \sim \mathcal N(m, S)$, with
+  $$
+  S = \Big(\tfrac{1}{\sigma^2} B^\top B + \tfrac{1}{\tau^2} I\Big)^{-1}, \qquad m = \tfrac{1}{\sigma^2}\, S B^\top y
+  $$
+:::
+
+- The median $q_{0.5}(x) = b(x)^\top \theta$ has posterior $\mathcal N\big(b(x)^\top m,\; b(x)^\top S\, b(x)\big)$, giving the 90% interval $b(x)^\top m \pm 1.645 \sqrt{b(x)^\top S\, b(x)}$
+
 ## References {visibility="uncounted"}
 
 ::: {style="font-size: 0.62em; line-height: 1.35; padding-top: 0.6em"}
@@ -659,5 +677,6 @@ $$
 
 \[6\] Nagler, T. & Rügamer, D. Uncertainty quantification for prior-data fitted networks using martingale posteriors. *arXiv:2505.11325*.
 
-\[7\] Hüllermeier, E. & Waegeman, W. (2021). Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods. *Machine Learning*, 110(3), 457–506.
+\[7\] Qu, J., Holzmüller, D., Varoquaux, G. & Le Morvan, M. (2025). TabICL: A tabular foundation model for in-context learning on large data. *Proceedings of the 42nd International Conference on Machine Learning (ICML)*. arXiv:2502.05564.
+
 :::
