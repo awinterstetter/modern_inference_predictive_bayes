@@ -506,7 +506,7 @@ Practical applications of predictive Bayesian inference
 ## What drives the width of a generated PPD?
 [Noise in the observations $y$ and model uncertainty]{.subtitle}
 
-- Generative model (TabICL \[7\]) outputs a posterior predictive density (PPD) for $y$ given $x$
+- A black-box model (TabICL \[7\]) outputs a posterior predictive density (PPD) for $y$ given $x$
 
 ![](resources/ppd_point.png){.nostretch width=50% fig-align="center"}
 
@@ -538,16 +538,17 @@ Practical applications of predictive Bayesian inference
 [Martingale posterior quantifies model uncertainty by measuring how much $\theta$ varies across runs]{.then .fragment style="margin-top: 1.2em"}
 
 ## Credible intervals based on the martingale posterior
-[90% credible intervals for the median, one simulated dataset ($n = 200$): Optimal (true model known) vs. martingale posterior on TabICL \[6\]]{.subtitle}
+[90% credible intervals for the median, one simulated dataset ($n = 200$)]{.subtitle}
 
 ![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
 
 ::: {.incremental style="margin-top: -0.6em"}
-- Credible intervals cover the true median in ~90% of cases
-- They are wider to compensate for the biased estimation of the black-box model
+- For the black-box model, the CI is wider to compensate for a bias in the estimation
 :::
 
-[Martingale posteriors can do uncertainty quantification for black-box models without relying on a prior $\times$ likelihood setup]{.then .fragment}
+[Use martingale posteriors for uncertainty quantification of black-box models]{.then .fragment}
+
+[Only the predictive rule was designed ($P_0$ from TabICL + copula update), no explicit prior $\times$ likelihood]{.bang .fragment}
 
 ## Discussion & Limitations
 
@@ -584,7 +585,7 @@ Practical applications of predictive Bayesian inference
 ::: box
 [**Practical Application**]{style="color: #2F2F2F"}
 
-- Uncertainty quantification for generative models
+- Uncertainty quantification for black-box models
 :::
 ::::
 
