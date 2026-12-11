@@ -525,7 +525,7 @@ Practical applications of predictive Bayesian inference
 (2) Repeatedly sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update predictive:
 
     $$
-    P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smooth bump at new draw } Y_i}
+    P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smoothed step at new draw } Y_i}
     $$
 
     For $N \to \infty$ this yields a limit $P_\infty(y \mid x)$, a plausible realization of $P(y \mid x)$
