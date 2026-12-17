@@ -1,6 +1,6 @@
--- Drop every slide whose title starts with "Backup" when rendered with
+-- Drop every slide whose heading has the class .appendix when rendered with
 --   -M hide-appendix:true
--- (used by the GitHub Pages workflow; local renders keep the backup slides).
+-- (used by the GitHub Pages workflow; local renders keep the appendix slides).
 
 function Pandoc(doc)
   local flag = doc.meta["hide-appendix"]
@@ -11,7 +11,7 @@ function Pandoc(doc)
   local out, skipping = {}, false
   for _, blk in ipairs(doc.blocks) do
     if blk.t == "Header" and blk.level <= 2 then
-      skipping = pandoc.utils.stringify(blk.content):match("^Backup") ~= nil
+      skipping = blk.classes:includes("appendix")
     end
     if not skipping then table.insert(out, blk) end
   end

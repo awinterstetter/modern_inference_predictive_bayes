@@ -36,9 +36,9 @@ jobs:
           version: 1.11.9   # same version as used locally
 
       - name: Render slides
-        # presentation/hide-appendix.lua drops all "Backup: ..." slides from the
-        # public version (filter path is resolved relative to slides.qmd)
-        run: quarto render presentation/slides.qmd -M hide-appendix:true --lua-filter hide-appendix.lua
+        # Appendix slides ({.appendix}) are published too. To hide them again, append:
+        #   -M hide-appendix:true --lua-filter hide-appendix.lua
+        run: quarto render presentation/slides.qmd
 
       - name: Assemble site
         run: |

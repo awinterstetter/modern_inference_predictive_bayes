@@ -67,13 +67,13 @@ def coverage_length(lo, hi):
 fig, axes = plt.subplots(1, 2, figsize=(13, 3.8), sharey=True)
 panels = [
     ("Optimal", f"n = {n_context}", opt_med, opt_lo, opt_hi),
-    ("Martingale", f"n = {n_context}, N = {args.T}, B = {args.B}",
+    ("AMP", f"n = {n_context}, N = {args.T}, B = {args.B}",
      mart_med, mart_lo, mart_hi),
 ]
 for ax, (name, sizes, med, lo, hi) in zip(axes, panels):
     cov, length = coverage_length(lo, hi)
     plot_panel(ax, x_test, true_med, med, lo, hi, name, n_context, cov, length)
-    ax.set_title(f"{name}  ({sizes})   coverage = {cov:.3f}, length = {length:.3f}", fontsize=10)
+    ax.set_title(f"{name}  ({sizes})   coverage = {cov:.3f}, interval length = {length:.3f}", fontsize=10)
     print(f"{name} ({sizes}): coverage {cov:.3f}, length {length:.3f}")
 axes[1].set_ylabel("")
 handles, labels = axes[0].get_legend_handles_labels()          # one shared legend below both panels
