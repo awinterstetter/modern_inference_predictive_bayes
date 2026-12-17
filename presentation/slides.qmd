@@ -91,7 +91,7 @@ $$
 ## Table of Contents
 
 ::: {.agenda style="padding-top: 1em"}
-1. What is Bayesian uncertainty?
+1. Where does posterior uncertainty come from in predictive Bayes?
 2. When do predictive and traditional Bayes coincide?
 3. How does predictive Bayes generalize traditional Bayes?
 4. Practical Application
@@ -99,10 +99,10 @@ $$
 
 ## {.question data-q="1"}
 
-Where does posterior uncertainty come from?
+Where does posterior uncertainty come from in predictive Bayes?
 
 ## Two Perspectives on Posterior Uncertainty
-[Same posterior, different source of uncertainty]{.subtitle}
+[Two equivalent sources of uncertainty yield the same posterior]{.subtitle}
 
 ![](resources/posterior.svg){.nostretch width=40% fig-align="center"}
 
@@ -111,9 +111,9 @@ Where does posterior uncertainty come from?
 ::: box
 [**Traditional Bayesian view**]{style="color: #2F2F2F"}
 
-- $\theta$ is random, drawn from the prior $\pi$
+- $\Theta$ is random, drawn from the prior $\pi$
 
-**Source of uncertainty:** unknown parameter $\theta$
+**Source of uncertainty:** unknown parameter $\Theta$
 :::
 :::
 ::: {.column width="2%"}
@@ -122,8 +122,8 @@ Where does posterior uncertainty come from?
 ::: box
 [**Predictive Bayesian view**]{style="color: #2F2F2F"}
 
-- $\theta = \theta(y_{1:n}, Y_{n+1:\infty})$ is a function of the data
 - Missing data $Y_{n+1:\infty}$ is random
+- $\Theta = \theta(y_{1:n}, Y_{n+1:\infty})$ is a function of the data
 
 **Source of uncertainty:** missing observations
 :::
@@ -186,7 +186,7 @@ window.addEventListener('load', () => {
 ## {.answer}
 
 ::: qa
-[Where does posterior uncertainty come from?]{.asked}
+[Where does posterior uncertainty come from in predictive Bayes?]{.asked}
 
 [From the missing observations $Y_{n+1:\infty}$, whose uncertainty characterizes the spread of $\Theta$]{.then}
 :::
@@ -520,9 +520,9 @@ Practical applications of predictive Bayesian inference
 [Form a martingale posterior based on the generated PPD and the copula update rule \[8\]]{.subtitle}
 
 ::: {.incremental style="margin-top: 2.2em; padding-left: 0.6em"}
-(1) Start with the initial PPD $P_0(y \mid x)$ from the black-box model
+(1) Start with the PPD $P_n(y \mid x)$ from the black-box model, given the $n$ observations
 
-(2) Repeatedly sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update predictive:
+(2) For $i = n+1, n+2, \dots$ sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update predictive:
 
     $$
     P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smoothed step at new draw } Y_i}
@@ -543,12 +543,12 @@ Practical applications of predictive Bayesian inference
 ![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
 
 ::: {.incremental style="margin-top: -0.6em"}
-- For the black-box model, the CI is wider to compensate for a bias in the estimation
+- Same coverage as the optimal Bayesian posterior, with only slightly wider CIs
 :::
 
 [Use martingale posteriors for uncertainty quantification of black-box models]{.then .fragment}
 
-[Only the predictive rule was designed ($P_0$ from TabICL + copula update), no explicit prior $\times$ likelihood]{.bang .fragment}
+[Only the predictive rule was designed ($P_n$ from TabICL + copula update), no explicit prior $\times$ likelihood]{.bang .fragment}
 
 ## Discussion & Limitations
 
@@ -565,7 +565,7 @@ Practical applications of predictive Bayesian inference
 [**Caveats**]{style="color: #2F2F2F"}
 
 - Specifying and fine-tuning a sensible predictive rule is often challenging
-- Prior assumptions are still encoded in $P_0$ and the update rule $\{P_i, Y_{i+1}\} \mapsto P_{i+1}$
+- Prior assumptions are still encoded in $P_n$ and the update rule $\{P_i, Y_{i+1}\} \mapsto P_{i+1}$
 :::
 ::::
 
@@ -613,9 +613,11 @@ Practical applications of predictive Bayesian inference
 
 \[10\] Fortini, S. & Petrone, S. (2024). Exchangeability, prediction and predictive modeling in Bayesian statistics. *arXiv:2402.10126*.
 
+\[11\] Stone, C. J. (1982). Optimal global rates of convergence for nonparametric regression. *The Annals of Statistics*, 10(4), 1040–1053.
+
 :::
 
-## Doob's Theorem in detail {.appendix visibility="uncounted"}
+## Doob's Theorem in detail {.appendix}
 [Why $\bar\theta_N = E[\Theta \mid Y_{1:N}]$ converges to $\Theta$]{.subtitle}
 
 ::: box
@@ -640,12 +642,12 @@ $$
 
 - Obtained via the identifiability assumption of $f$
 
-## Predictive Resampling for a variance parameter {.appendix visibility="uncounted"}
+## Predictive Resampling for a variance parameter {.appendix}
 [$Y \mid \sigma^2 \sim \mathcal N(0, \sigma^2)$, $\sigma^2 \sim \mathrm{IG}(3, 2)$: here $\theta = \sigma^2$, so $\bar\theta_N$ is a posterior mean, not a data average]{.subtitle}
 
 <iframe class="embed" src="resources/martingale_posterior_variance.html?embed&frozen&v=3"></iframe>
 
-## Implications for generalization capabilities {.appendix visibility="uncounted"}
+## Implications for generalization capabilities {.appendix}
 [Every exchangeable sequence is c.i.d., but not every c.i.d. sequence is exchangeable]{.subtitle}
 
 - Predictive Bayes imposes a weaker condition on the predicted observations for obtaining valid posteriors
@@ -655,10 +657,10 @@ $$
 
 [Given that the predictive rule keeps the martingale property, valid posteriors can be acquired without an implicit prior $\times$ likelihood representation]{.then}
 
-## The martingale property is sufficient, but not necessary {.appendix visibility="uncounted"}
+## The martingale property is sufficient, but not necessary {.appendix visibility="hidden"}
 
 
-## The copula update step {.appendix visibility="uncounted"}
+## The copula update step {.appendix}
 [One update of the predictive at a fixed $x$: probability mass moves towards the new draw $Y_i$ \[1, 8\]]{.subtitle}
 
 $$
@@ -668,6 +670,28 @@ $$
 ![](resources/copula_update.svg){.nostretch width=92% fig-align="center"}
 
 [$H_\rho$: Gaussian-copula h-function; values as in AMP: $\rho = 0.99$, $\alpha_i \approx 0.025$ at the first step after $n = 200$]{style="font-size: 0.7em"}
+
+## Learning rate $\alpha_i$ in detail following \[8\] {.appendix}
+
+- Learning rate $\alpha_i$ determines contraction of the posterior (larger $\alpha_i$ $\rightarrow$ slower contraction)
+- Unconditional case: $\alpha_i \sim (i+1)^{-1}$, so that posterior contracts with rate $n^{-1/2}$ \[1\]
+- PPD is conditional on $x$, nonparametric models (e.g. TabICL) are supposed to converge more slowly, so posterior contracts slower \[11\]
+- Proposed setup:
+  - $\alpha_i = \min\{1,\, C_{n,N}^{-1}\, 2^{\beta}\,(i+1)^{-\beta}\}$
+  - $\beta = 1/2 + 2/(1.1d + 4)$
+
+[Yielding contraction rate $n^{-\beta+1/2}$]{.then}
+
+## Learning rate $\alpha_i$ in detail following \[8\] (cont.) {.appendix}
+
+- Proposed setup:
+  - $\alpha_i = \min\{1,\, C_{n,N}^{-1}\, 2^{\beta}\,(i+1)^{-\beta}\}$
+  - $\beta = 1/2 + 2/(1.1d + 4)$
+  - $C_{n,N}$: blow-up factor correcting for truncation at $N < \infty$
+- $\beta$ is chosen based on the following two criteria
+  (a) When $\beta \le \frac{1}{2}$, then the posterior does not shrink with more data
+  (b) Achieve best convergence rate $n^{-2/(d+4)}$ following \[11\]
+- $C_{n,N} = \sqrt{1 - (1 + N/n)^{-(2\beta - 1)}}$
 
 ## Bayesian additive spline model ("Optimal") {.appendix visibility="hidden"}
 [Data-generating model and exact posterior behind the "Optimal" credible intervals \[8\]]{.subtitle}

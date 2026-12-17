@@ -57,16 +57,19 @@ def c_rho(u, v, rho):
     return np.exp(-(rho ** 2 * (a ** 2 + b ** 2) - 2 * rho * a * b) / (2 * (1 - rho ** 2))) / np.sqrt(1 - rho ** 2)
 
 
-def style(ax, xlab, ylab):
+def style(ax, ylab, ymax, y_new):
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("bottom", "left"):
-        ax.spines[side].set_color(AXIS)
-        ax.spines[side].set_linewidth(1.5)
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_xlabel(xlab, color=TEXT, labelpad=6, loc="right")
-    ax.set_ylabel(ylab, color=TEXT, labelpad=6)
+        ax.spines[side].set_color(TEXT)
+        ax.spines[side].set_linewidth(1.0)
+    ax.set_ylim(0, ymax)
+    ax.set_xticks([y_new])
+    ax.set_xticklabels([r"$Y_i$"])
+    ax.set_xlabel(r"$y$", color=TEXT, labelpad=2)
+    ax.set_ylabel(ylab, color=TEXT, labelpad=4)
+    ax.tick_params(colors=TEXT, labelcolor=TEXT, labelsize=17, length=4, width=1.0)
+    ax.axvline(y_new, color=TEXT, lw=0.8, ls=":", zorder=0)
 
 
 def main():
@@ -80,49 +83,29 @@ def main():
     step_pdf = c_rho(u, v, RHO) * pdf_old                 # density of the smoothed step
     pdf_new = (1 - ALPHA) * pdf_old + ALPHA * step_pdf
 
-    plt.rcParams.update({"svg.fonttype": "path", "mathtext.fontset": "cm", "font.size": 20})
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.2))
+    plt.rcParams.update({"svg.fonttype": "path", "mathtext.fontset": "cm",
+                         "font.family": "serif", "font.serif": ["CMU Serif", "DejaVu Serif"],
+                         "font.size": 18, "axes.unicode_minus": False})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 4.6))
 
-    # left: distribution functions
-    ax1.plot(y, cdf_old, color=FG, lw=3, label=r"old predictive $P_{i-1}(y)$")
-    ax1.plot(y, step, color=ORANGE, lw=2.5, ls="--",
-             label=r"smoothed step $H_\rho(P_{i-1}(y), P_{i-1}(Y_i))$")
-    ax1.plot(y, cdf_new, color=GREEN, lw=3.5,
-             label=r"new predictive $P_i(y)$")
-    ax1.set_ylim(0, 1.05)
-    ax1.set_title("distribution functions", color=TEXT, fontsize=16, pad=10)
-    style(ax1, r"$y$", "")
+    # (a) distribution functions
+    ax1.plot(y, cdf_old, color=FG, lw=2.2, label=r"$P_{i-1}(y)$")
+    ax1.plot(y, step, color=ORANGE, lw=1.8, ls="--", label=r"$H_\rho(P_{i-1}(y), P_{i-1}(Y_i))$")
+    ax1.plot(y, cdf_new, color=GREEN, lw=2.2, label=r"$P_i(y)$")
+    style(ax1, "distribution function", 1.05, Y_NEW)
     ax1.set_yticks([0, 1])
-    ax1.tick_params(colors=AXIS, labelcolor=TEXT, labelsize=18)
+    ax1.legend(loc="upper left", frameon=False, fontsize=16, handlelength=1.8)
 
-    # right: densities
-    ax2.fill_between(y, pdf_old, color=FG, alpha=0.12, lw=0)
-    ax2.plot(y, pdf_old, color=FG, lw=3)
-    added = ALPHA * step_pdf                              # what the step adds: alpha x step density
-    ax2.plot(y, added, color=ORANGE, lw=2.5, ls="--")
-    ax2.plot(y, pdf_new, color=GREEN, lw=3.5)
-    top2 = pdf_new.max() * 1.12
-    ax2.set_ylim(0, top2)
-    span = y[-1] - y[0]
-    ax2.annotate(r"added: $\alpha_i \times$ step density", xy=(Y_NEW + 0.015 * span, added.max() * 0.7),
-                 xytext=(Y_NEW + 0.09 * span, top2 * 0.3), color=ORANGE, fontsize=16, va="center",
-                 arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.4))
-    ax2.set_title("densities", color=TEXT, fontsize=16, pad=10)
-    style(ax2, r"$y$", "")
+    # (b) densities
+    ax2.plot(y, pdf_old, color=FG, lw=2.2, label=r"$p_{i-1}(y)$")
+    ax2.plot(y, ALPHA * step_pdf, color=ORANGE, lw=1.8, ls="--",
+             label=r"$\alpha_i\, c_\rho(P_{i-1}(y), P_{i-1}(Y_i))\, p_{i-1}(y)$")
+    ax2.plot(y, pdf_new, color=GREEN, lw=2.2, label=r"$p_i(y)$")
+    style(ax2, "density", pdf_new.max() * 1.45, Y_NEW)
+    ax2.set_yticks([0])
+    ax2.legend(loc="upper left", frameon=False, fontsize=16, handlelength=1.8)
 
-    # the new draw Y_i, marked in both panels
-    for ax, top in [(ax1, 1.05), (ax2, top2)]:
-        ax.axvline(Y_NEW, color=ORANGE, lw=1.5, ls=":", zorder=0)
-        ax.text(Y_NEW, -0.035 * top, r"$Y_i$", color=ORANGE, ha="center", va="top", fontsize=22)
-    bump = np.interp(Y_NEW, y, pdf_new)
-    ax2.annotate("mass moves\ntowards $Y_i$", xy=(Y_NEW + 0.02 * span, bump),
-                 xytext=(Y_NEW + 0.12 * span, bump * 0.95), color=TEXT, fontsize=18, va="center",
-                 arrowprops=dict(arrowstyle="->", color=TEXT, lw=1.6))
-
-    handles, labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=18,
-               bbox_to_anchor=(0.5, -0.04))
-    fig.tight_layout(rect=(0, 0.1, 1, 1), w_pad=3)
+    fig.tight_layout(w_pad=4)
     out = Path(__file__).resolve().parent / "copula_update.svg"
     fig.savefig(out, transparent=True, bbox_inches="tight", pad_inches=0.05)
     print("wrote", out)
