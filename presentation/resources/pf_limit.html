@@ -225,19 +225,14 @@
 
     lab('N', tex(N === n ? 'N = n = ' + N : N === n + 1 ? 'N = n + 1 = ' + N : 'N = ' + N), L.x1 + 30, L.y0, 0, 0, 'big');
     if (step >= THREE) lab('b', tex(step >= HIST ? 'b = 1, \\dots, ' + bShown : 'b = 1, 2, 3'), L.x1 + 30, L.y0 + 42, 0, 0, 'big');
-    if (step <= ONE) legend = `<span class="sw" style="border-color:${col('--green')}"></span>predictive ${tex('P_N')} (copula update, ${tex('\\rho = ' + RHO)})<br>` +
-      `<span class="sw step" style="border-color:${fg}"></span>empirical ${tex('F_N')} (completed data)` +
+    if (step <= ONE) legend = `<span class="sw" style="border-color:${col('--green')}"></span>predictive ${tex('P_N')}<br>` +
+      `<span class="sw step" style="border-color:${fg}"></span>empirical ${tex('F_N')}` +
       `<br><br><span style="display:inline-block; width:26px; margin-right:8px; text-align:center; font-weight:700">|</span>observed ${tex('y_{1:n}')}` +
       (!early ? `<br><span style="display:inline-block; width:26px; margin-right:8px; text-align:center; color:#A9A7A0">|</span>imputed ${tex('Y_{n+1:N}')}` : '') +
       (early && N > n ? `<br><span style="display:inline-block; width:26px; margin-right:8px; text-align:center; color:#A9A7A0">●</span>sampled ${tex('Y_{' + N + '} \\sim P_{' + (N - 1) + '}')}` +
         `<br><span class="sw" style="border-color:${col('--green')}; border-top-style:dashed; opacity:0.55"></span>previous ${tex('P_{' + (N - 1) + '}')}` : '');
     else if (step === THREE) legend = '';
-    else if (step === THETA) legend = `${tex('\\theta(F) = F^{-1}(0.5)')}<br><br>` +
-      show.map(k => `<span style="color:${col(COLS[k])}">${tex('\\theta(F_\\infty^{(' + (k + 1) + ')})')} = ${ths[k].toFixed(2)}</span>`).join('<br>');
-    else if (step >= QUANT) legend =
-      `<span class="sw" style="border-color:${muted}; opacity:0.5"></span>limits ${tex('F_\\infty^{(b)}')}<br><br>` +
-      `<span style="color:${col('--green')}; opacity:0.6">${tex('\\theta(F) = F^{-1}(0.5)')}</span><br>` +
-      `<span style="color:${col('--blue')}">${tex('\\theta(F) = F^{-1}(0.9)')}</span>`;
+    else if (step === THETA) legend = '';
     else legend =
       `<span class="sw" style="border-color:${muted}; opacity:0.5"></span>limits ${tex('F_\\infty^{(b)}')}`;
     lab('leg', legend, L.x1 + 30, (L.y0 + L.y1) / 2, 0, -50);

@@ -91,15 +91,15 @@ $$
 ## Table of Contents
 
 ::: {.agenda style="padding-top: 1em"}
-1. Where does posterior uncertainty come from in predictive Bayes?
+1. What is the source of posterior uncertainty in predictive Bayes?
 2. When do predictive and traditional Bayes coincide?
-3. How does predictive Bayes generalize traditional Bayes?
-4. Practical Application
+3. Which predictive rules yield a valid posterior?
+4. Practical applications of predictive Bayesian inference
 :::
 
 ## {.question data-q="1"}
 
-Where does posterior uncertainty come from in predictive Bayes?
+What is the source of posterior uncertainty in predictive Bayes?
 
 ## Two Perspectives on Posterior Uncertainty
 [Two equivalent sources of uncertainty yield the same posterior]{.subtitle}
@@ -156,8 +156,8 @@ $$
 :::
 :::
 
-## Predictive Resampling Framework - Demonstration
-[Each path imputes future data; the limits form the posterior]{.subtitle}
+## Obtaining the posterior by simulating missing data
+[Each path imputes future data independently; the limits form the posterior]{.subtitle}
 
 <iframe class="embed mp-steps" src="resources/martingale_posterior.html?embed&steps&v=2"></iframe>
 
@@ -186,9 +186,9 @@ window.addEventListener('load', () => {
 ## {.answer}
 
 ::: qa
-[Where does posterior uncertainty come from in predictive Bayes?]{.asked}
+[What is the source of posterior uncertainty in predictive Bayes?]{.asked}
 
-[From the missing observations $Y_{n+1:\infty}$, whose uncertainty characterizes the spread of $\Theta$]{.then}
+[The missing observations $Y_{n+1:\infty}$, whose uncertainty characterizes the spread of $\Theta$]{.then}
 :::
 
 ## {.question data-q="2"}
@@ -197,7 +197,7 @@ When do predictive and traditional Bayes coincide?
 
 
 
-# Making the predictive resampling framework explicit
+# Predictive Resampling Framework
 [The framework is made explicit by three design choices]{.subtitle}
 
 ```{=html}
@@ -339,12 +339,12 @@ $$
 
 [Bayesian posterior predictive as the predictive rule]{.then}
 
-[The imputed sequence is **exchangeable**, so predictive resampling recovers the posterior $\pi(\theta \mid y_{1:n})$]{.then}
+[The imputed sequence becomes **exchangeable**, so predictive resampling recovers the implicit posterior $\pi(\theta \mid y_{1:n})$]{.then}
 :::
 
 ## {.question data-q="3"}
 
-How does predictive Bayes generalize traditional Bayes?
+Which predictive rules yield a valid posterior?
 
 ## Requirements for a valid posterior
 [The predictives must converge, and their limit must stay centred on $P_n$]{.subtitle}
@@ -380,7 +380,7 @@ $E[P_\infty(y) \mid y_{1:n}] = P_n(y)$
 :::
 ::::
 
-## What the two conditions rule out
+## Two conditions for predictive coherence
 [If existence fails the paths never settle, and if unbiasedness fails they settle away from $\bar\theta_n$]{.subtitle}
 
 ::: {style="padding-top: 1.2em"}
@@ -436,10 +436,10 @@ $P_\infty$ exists and $E[P_\infty \mid y_{1:n}] = P_n$
 
 [What do the predictive distributions themselves converge to?]{.then .fragment fragment-index="3"}
 
-## Acquiring the posterior using copula updates
+## From the predictive to the martingale posterior
 [How the predictive $P_N$ and the empirical $F_N$ of the completed data evolve as $N$ grows]{.subtitle}
 
-<iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=37" style="height: 570px"></iframe>
+<iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=41" style="height: 570px"></iframe>
 
 ::: {style="display: none"}
 []{.fragment .mp-step fragment-index="1"}[]{.fragment .mp-step fragment-index="2"}[]{.fragment .mp-step fragment-index="3"}[]{.fragment .mp-step fragment-index="5"}[]{.fragment .mp-step fragment-index="6"}[]{.fragment .mp-step fragment-index="7"}[]{.fragment .mp-step fragment-index="8"}[]{.fragment .mp-step fragment-index="9"}[]{.fragment .mp-step fragment-index="10"}
@@ -492,7 +492,7 @@ $$
 ## {.answer}
 
 ::: qa
-[How does predictive Bayes generalize traditional Bayes?]{.asked}
+[Which predictive rules yield a valid posterior?]{.asked}
 
 [Focus lies on specifying and updating predictive distributions]{.then}
 
