@@ -580,9 +580,9 @@ Practical applications of predictive Bayesian inference
 
 - Predictive Bayesian inference treats the missing observations $Y_{n+1:\infty}$ as the source of uncertainty
 - $Y_{n+1:\infty}$ can be sampled using predictive resampling
-- Doob's Theorem shows that predictive resampling with the Bayesian posterior predictive recovers the Bayesian posterior
+- By Doob, predictive resampling with the posterior predictive recovers $\pi(\theta \mid y_{1:n})$
 - A predictive rule $P_i(y)$ satisfying the martingale property produces the martingale posterior
-- Martingale posteriors generalize the Bayesian posterior without requiring an explicit prior $\times$ likelihood
+- Martingale posteriors generalize traditional Bayes without a prior $\times$ likelihood representation
 :::
 
 ::: box
