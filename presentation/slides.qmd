@@ -123,7 +123,7 @@ What is the source of posterior uncertainty in predictive Bayes?
 [**Predictive Bayesian view**]{style="color: #2F2F2F"}
 
 - Missing data $Y_{n+1:\infty}$ is random
-- $\Theta = \theta(y_{1:n}, Y_{n+1:\infty})$ is a function of the data
+- $\Theta = g(y_{1:n}, Y_{n+1:\infty})$ is a function of the data
 
 **Source of uncertainty:** missing observations
 :::
@@ -138,21 +138,23 @@ What is the source of posterior uncertainty in predictive Bayes?
 
 Let $\Theta \sim \pi$ with $E[|\Theta|] < \infty$ and $Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$.
 
-If $f$ is measurable and identifiable,
+If $f_\theta$ is measurable and identifiable,
 
 $$
-\bar\theta_N = E[\Theta \mid Y_{1:N}] \;\longrightarrow\; \Theta \sim \pi \quad \text{a.s.} \qquad \text{for } N \to \infty
+\bar\theta_N = E[\Theta \mid Y_{1:N}] = \int \theta\, \pi(\theta \mid Y_{1:N})\, d\theta \;\longrightarrow\; \Theta \quad \text{a.s.} \qquad \text{for } N \to \infty
 $$
 :::
 
-::: {style="padding-top: 1em"}
+::: {style="padding-top: 0.6em"}
 ::: fragment
-- By only observing $y_{1:n}$, we cannot pin down the parameter $\Theta$
-- Doob can still be applied given $y_{1:n}$, with $\Theta \sim \pi(\theta \mid y_{1:n})$
+In practice, only the finite sample $y_{1:n}$ is observed:
+
+- The parameter $\Theta$ of the data distribution $f(\cdot \mid \Theta)$ cannot be pinned down exactly
+- Doob is now applied given $y_{1:n}$, with $\Theta \sim \pi(\cdot \mid y_{1:n})$
 :::
 
 ::: fragment
-[Simulate $Y_{n+1:N}$, so $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}]$ is a draw from $\pi(\theta \mid y_{1:n})$ for $N \to \infty$]{.then}
+[Simulate $Y_{n+1:N}$, so the limit of $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}]$ is a draw from $\pi(\cdot \mid y_{1:n})$]{.then}
 :::
 :::
 
@@ -330,7 +332,7 @@ $$
 - Hence $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
 :::
 
-[Based on Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta \sim \pi(\theta \mid y_{1:n})$ for $N \to \infty$]{.then .fragment fragment-index="7"}
+[Based on Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s., with $\Theta \sim \pi(\cdot \mid y_{1:n})$]{.then .fragment fragment-index="7"}
 
 ## {.answer}
 
@@ -621,7 +623,7 @@ Practical applications of predictive Bayesian inference
 [Why $\bar\theta_N = E[\Theta \mid Y_{1:N}]$ converges to $\Theta$]{.subtitle}
 
 ::: box
-**Assumptions:** $\Theta \sim \pi$ with $E[|\Theta|] < \infty$, $\;Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$, $\;f$ measurable and identifiable
+**Assumptions:** $\Theta \sim \pi$ with $E[|\Theta|] < \infty$, $\;Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$, $\;f_\theta$ measurable and identifiable
 
 $$
 \bar\theta_N = E[\Theta \mid Y_{1:N}] \;\overset{(1)}{\longrightarrow}\; E[\Theta \mid Y_{1:\infty}] \;\overset{(2)}{=}\; \Theta \quad \text{a.s.}
@@ -640,7 +642,7 @@ $$
 
 **(2) $E[\Theta \mid Y_{1:\infty}]$ coincides with $\Theta$**
 
-- Obtained via the identifiability assumption of $f$
+- Obtained via the identifiability assumption of $f_\theta$
 
 ## Predictive Resampling for a variance parameter {.appendix}
 [$Y \mid \sigma^2 \sim \mathcal N(0, \sigma^2)$, $\sigma^2 \sim \mathrm{IG}(3, 2)$: here $\theta = \sigma^2$, so $\bar\theta_N$ is a posterior mean, not a data average]{.subtitle}
