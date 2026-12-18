@@ -494,9 +494,9 @@ $$
 ::: qa
 [Which predictive rules yield a valid posterior?]{.asked}
 
-[Focus lies on specifying and updating predictive distributions]{.then}
+[If the predictives form a martingale, the conditions for predictive coherence are met]{.then}
 
-[If the predictives form a martingale, the resulting posterior is valid without a prior $\times$ likelihood]{.then}
+[The resulting posterior is obtained without relying on a prior $\times$ likelihood representation]{.then}
 :::
 
 ## {.question data-q="4"}
