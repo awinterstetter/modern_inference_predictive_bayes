@@ -130,13 +130,13 @@ What is the source of posterior uncertainty in predictive Bayes?
 :::
 ::::
 
-## Doob's Theorem
+## Doob's Theorem {.no-fade}
 [Random parameter $\Theta$ is determined by the complete data, linking traditional and predictive Bayes]{.subtitle}
 
 ::: {.box style="margin-top: 2em"}
 [**Doob's Theorem** \[2, 3\]]{style="color: #2F2F2F"}
 
-Let $\Theta \sim \pi$ with $E[|\Theta|] < \infty$ and $Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$.
+Let $\Theta \sim \pi$ and $Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$, with $E[|\Theta|] < \infty$.
 
 If $f_\theta$ is measurable and identifiable,
 
@@ -623,7 +623,7 @@ Practical applications of predictive Bayesian inference
 [Why $\bar\theta_N = E[\Theta \mid Y_{1:N}]$ converges to $\Theta$]{.subtitle}
 
 ::: box
-**Assumptions:** $\Theta \sim \pi$ with $E[|\Theta|] < \infty$, $\;Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$, $\;f_\theta$ measurable and identifiable
+**Assumptions:** $\Theta \sim \pi$ and $Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$, with $E[|\Theta|] < \infty$, $\;f_\theta$ measurable and identifiable
 
 $$
 \bar\theta_N = E[\Theta \mid Y_{1:N}] \;\overset{(1)}{\longrightarrow}\; E[\Theta \mid Y_{1:\infty}] \;\overset{(2)}{=}\; \Theta \quad \text{a.s.}

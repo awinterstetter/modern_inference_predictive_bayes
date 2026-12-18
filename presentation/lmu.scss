@@ -547,6 +547,14 @@ $lmu-letterbox: #2b2b2b;   // colour of the bars around the slide
 }
 
 // =====================================================================
+//  Fragments that appear instantly instead of fading in:
+//    ## Title {.no-fade}            (whole slide)
+// =====================================================================
+.reveal .slides section.no-fade .fragment {
+  transition: none !important;
+}
+
+// =====================================================================
 //  Boxes side by side in columns get the same height
 // =====================================================================
 // Quarto lays columns out as inline blocks; a flex row stretches them to
