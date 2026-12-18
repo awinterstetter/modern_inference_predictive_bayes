@@ -579,7 +579,7 @@ Practical applications of predictive Bayesian inference
 [**Theoretical Foundations**]{style="color: #2F2F2F"}
 
 - Predictive Bayesian inference treats the missing observations $Y_{n+1:\infty}$ as the source of uncertainty
-- $Y_{n+1:\infty}$ can be sampled using predictive resampling
+- $Y_{n+1:\infty}$ can be simulated using predictive resampling
 - By Doob, predictive resampling with the posterior predictive recovers $\pi(\theta \mid y_{1:n})$
 - A predictive rule $P_i(y)$ satisfying the martingale property produces the martingale posterior
 - Martingale posteriors generalize traditional Bayes without a prior $\times$ likelihood representation
