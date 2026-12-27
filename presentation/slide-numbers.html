@@ -1,0 +1,23 @@
+<script>
+// Slide numbers: the total t counts only the main slides (everything up to the
+// slide before References). Uncounted slides (References, appendix) keep
+// counting past t, e.g. 27/26, 28/26, ...
+(function () {
+  function slideNumber(slide) {
+    var past = Reveal.getSlidePastCount(slide);
+    var total = Reveal.getTotalSlides();
+    var n = past + 1;
+    if (slide && slide.id === 'title-slide') return [past, '/', total];
+    if (slide && slide.dataset.visibility === 'uncounted') {
+      var all = Array.from(Reveal.getSlidesElement().querySelectorAll('section:not(.stack)'));
+      var idx = all.indexOf(slide);
+      for (var i = 0; i < idx; i++) {
+        if (all[i].dataset.visibility === 'uncounted' && all[i].id !== 'title-slide') n++;
+      }
+    }
+    return [n, '/', total];
+  }
+  function apply() { Reveal.configure({ slideNumber: slideNumber }); }
+  if (Reveal.isReady && Reveal.isReady()) apply(); else Reveal.on('ready', apply);
+})();
+</script>

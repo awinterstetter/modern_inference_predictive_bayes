@@ -29,17 +29,17 @@ $lmu-m-accent:    #b9e0c4;   // light green on dark green (kicker)
   letter-spacing: -0.01em;
 }
 
-// # and ## headings are centred vertically against the logo (as in the
-// LMU PowerPoint template): title + subtitle as one block, or the title
-// alone if a slide has no subtitle. Re-tune the two margins if you change
-// the font sizes or the logo size.
+// # and ## headings sit at the same height on every slide, centred against
+// the logo; a subtitle (if any) goes below without moving the title.
+// Re-tune the margin if you change the font sizes or the logo size.
 .reveal .slides section.slide > h1,
 .reveal .slides section.slide > h2 {
-  margin-top: 31px;          // title alone
+  margin-top: 31px;
 }
-.reveal .slides section.slide:has(> p > .subtitle:only-child) > h1,
-.reveal .slides section.slide:has(> p > .subtitle:only-child) > h2 {
-  margin-top: 9px;           // title + subtitle
+// math in a title must not make the line taller (would push the title down)
+.reveal .slides section.slide > h1 .katex,
+.reveal .slides section.slide > h2 .katex {
+  line-height: 0;
 }
 .reveal .subtitle { color: $lmu-grey; }
 
