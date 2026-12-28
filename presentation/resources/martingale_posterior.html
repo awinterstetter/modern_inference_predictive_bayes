@@ -399,7 +399,18 @@ window.onerror = (msg, src) => (!src && /Script error/.test(String(msg))) ? true
     // instructional hint text removed; #hint is only used to surface errors
     const ends = paths.filter(isDone).map(p => p.vals[K]);
     const setS = h => { if (stats._h !== h) { stats.innerHTML = h; stats._h = h; } };
+    // steps mode (intuition slide): no numbers at all
+    if (document.documentElement.classList.contains('steps')) { setS(''); return; }
     const base = TX('\\bar y_n = ' + (S0 / n).toFixed(3)) + '&ensp;&ensp;&ensp;' + TX('\\bar\\theta_n = ' + thetaHat.toFixed(3));
+    if (FROZEN) {
+      // frozen mode: only the comparison of the resampled endpoints with the analytic posterior
+      if (ends.length > 3) {
+        const m0 = ends.length, mu = ends.reduce((a, b) => a + b, 0) / m0;
+        const s0 = Math.sqrt(ends.reduce((a, b) => a + (b - mu) ** 2, 0) / (m0 - 1));
+        setS(`${m0} draws: mean ${mu.toFixed(3)}, sd ${s0.toFixed(3)} &ensp;vs.&ensp; analytic posterior: mean ${thetaHat.toFixed(3)}, sd ${sdPost.toFixed(3)}`);
+      } else setS('');
+      return;
+    }
     if (!ends.length) { setS(base); return; }
     const m = ends.length, mean = ends.reduce((a, b) => a + b, 0) / m;
     const sd = m > 1 ? Math.sqrt(ends.reduce((a, b) => a + (b - mean) ** 2, 0) / (m - 1)) : NaN;

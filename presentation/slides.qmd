@@ -158,7 +158,7 @@ In practice, only the finite sample $y_{1:n}$ is observed:
 
 ## Predictive uncertainty in $Y_{n+1:\infty}$ equals uncertainty in $\Theta$
 
-<iframe class="embed mp-steps" src="resources/martingale_posterior.html?embed&steps&v=2"></iframe>
+<iframe class="embed mp-steps" src="resources/martingale_posterior.html?embed&steps&v=3"></iframe>
 
 <!-- each arrow press pops up the next stage: path 1, path 2, path 3, all paths -->
 ::: {style="display: none"}
@@ -243,7 +243,8 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 :::
 
 ::: {.pr-choices style="flex: 1; font-size: 0.9em; --r-block-margin: 0px; display: grid; grid-template-rows: auto repeat(3, 1fr); row-gap: 0.6em; padding: 0.5em 0"}
-**3 Design Choices** [**for Traditional Bayesian Inference**]{.fragment fragment-index="2"}
+**3 Design Choices**\
+[**(Traditional Bayesian Inference)**]{.fragment fragment-index="2"}
 
 [**(1)** Initial Predictive Density]{style="color: #00883A"}\
 [Bayesian posterior predictive given $y_{1:n}$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
@@ -258,7 +259,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 
 ## Posterior predictive resampling yields the traditional posterior
 
-<iframe class="embed" src="resources/martingale_posterior.html?embed&frozen&v=2" style="height: 560px"></iframe>
+<iframe class="embed" src="resources/martingale_posterior.html?embed&frozen&v=3" style="height: 560px"></iframe>
 
 ::: {style="padding-top: 0.6em"}
 [Why does the predictive resampling posterior coincide with the analytical posterior $\pi(\theta \mid y_{1:n})$?]{.then}
@@ -270,7 +271,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 - **de Finetti \[4\]:** infinite exchangeable sequences have an implicit prior $\times$ likelihood representation
 
 ::: {.fragment fragment-index="2"}
-- Predictive resampling with the Bayesian posterior predictive generates an exchangeable sequence $Y_{n+1}, Y_{n+2}, \dots$
+- Predictive resampling with the Bayesian posterior predictive generates an exchangeable sequence $Y_{n+1}, Y_{n+2}, \dots$ \[5\]
 :::
 
 ::: {.fragment fragment-index="1" style="margin-top: 0.8em; font-size: 0.92em"}
@@ -326,10 +327,10 @@ $$
 :::
 
 ::: {.fragment fragment-index="6"}
-- Hence $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
+- Hence $\Theta \sim \pi(\cdot \mid y_{1:n})$ and $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
 :::
 
-[Based on Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s., with $\Theta \sim \pi(\cdot \mid y_{1:n})$]{.then .fragment fragment-index="7"}
+[Based on Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s., so the limit is a draw from the posterior]{.then .fragment fragment-index="7"}
 
 ## {.answer}
 
@@ -422,7 +423,7 @@ $\Downarrow$
 ::: {.box .fragment fragment-index="1"}
 [**Predictive coherence**]{style="color: #2F2F2F"}
 
-$P_\infty$ exists and $E[P_\infty \mid y_{1:n}] = P_n$
+**(1)** $P_\infty$ exists and **(2)** $E[P_\infty \mid y_{1:n}] = P_n$
 
 [$\Rightarrow$ predictive resampling yields a valid posterior \[1, 7\]]{style="font-size: 0.85em"}
 :::
