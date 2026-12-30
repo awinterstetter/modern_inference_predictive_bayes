@@ -525,7 +525,7 @@ Practical Application
 ![](resources/ppd_point.png){.nostretch width=50% fig-align="center"}
 
 ::: {style="margin-top: -0.8em"}
-- Generated PPD mixes observation noise in $y$ and **model uncertainty in approximating $\boldsymbol{p(y \mid x)}$** \[9\]
+- PPD is composed of observation noise in $y$ and **model uncertainty in approximating $\boldsymbol{p(y \mid x)}$** \[9\]
 
 [PPD alone cannot identify model uncertainty \[9\]]{.then .fragment}
 :::
@@ -533,22 +533,18 @@ Practical Application
 ## Martingale posteriors identify model uncertainty
 
 ::: {.incremental style="margin-top: 2.2em; padding-left: 0.6em"}
-(1) Start with the PPD $P_n(y \mid x)$ from the black-box model, given the $n$ observations
+(1) Start with the PPD $P_n(y \mid x)$ from the black-box model
 
-(2) For $i = n+1, n+2, \dots$ sample $Y_i \sim P_{i-1}(\cdot \mid x)$ and update the predictive with the copula rule \[9\]:
+(2) Impute $Y_i \sim P_{i-1}(\cdot \mid x)$ and update the predictive until it converges to $P_\infty(y \mid x)$ \[9\]:
 
     $$
     P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smoothed step at new draw } Y_i}
     $$
 
-    For $N \to \infty$ this yields a limit $P_\infty(y \mid x)$, a plausible realization of $P(y \mid x)$
-
-(3) Summarize $P_\infty(y \mid x)$ with a statistic $\theta$ (here: the median)
-
-(4) By repeating steps 2 and 3 $B$ times, we get $\theta^{(1)}, \dots, \theta^{(B)}$, approximate draws from $\Pi_\infty(\theta_\infty \mid x, \mathcal D)$
+(3) Calculate the median $\theta$ of $P_\infty(y \mid x)$ and repeat $B$ times to get an ensemble of medians
 :::
 
-[Martingale posterior quantifies model uncertainty by measuring how much $\theta$ varies across runs]{.then .fragment style="margin-top: 1.2em"}
+[Spread of the median $\theta$ across runs approximates model uncertainty]{.then .fragment style="margin-top: 1.2em"}
 
 ## Resulting credible intervals for the median
 
@@ -683,6 +679,17 @@ $$
 
 
 ## Proof/intuition for $F_\infty = P_\infty$ {.appendix visibility="uncounted"}
+
+## Equally wide PPDs can have different causes {.appendix visibility="uncounted"}
+
+```{=html}
+<div style="position: relative; width: 94%; margin: 0.8em auto 0">
+  <img src="resources/ppd_illustration_2.svg" style="display: block; width: 100%; max-width: none; max-height: none; margin: 0">
+  <span class="muted" style="position: absolute; right: 0; bottom: 0.2em; font-size: 0.6em; font-style: italic">Illustration</span>
+</div>
+```
+
+[PPD alone cannot tell noisy data from model uncertainty \[9\]]{.then}
 
 ## The copula update step {.appendix visibility="uncounted"}
 [One update of the predictive at a fixed $x$: probability mass moves towards the new draw $Y_i$ \[1, 9\]]{.subtitle}
