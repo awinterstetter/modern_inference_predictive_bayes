@@ -112,7 +112,8 @@ How does predictive Bayes obtain a posterior?
 ::: box
 [**Traditional Bayes**]{style="color: #2F2F2F"}
 
-- $\Theta$ is random, drawn from the prior $\pi$
+- $\Theta$ is itself a random variable
+- $\Theta$ is directly drawn from the prior $\pi$
 
 **Source of uncertainty:** unknown parameter $\Theta$
 :::
@@ -123,7 +124,7 @@ How does predictive Bayes obtain a posterior?
 ::: box
 [**Predictive Bayes**]{style="color: #2F2F2F"}
 
-- Missing data $Y_{n+1:\infty}$ is random
+- Missing data $Y_{n+1:\infty}$ is sampled
 - $\Theta = g(y_{1:n}, Y_{n+1:\infty})$ is a function of the data
 
 **Source of uncertainty:** missing observations
@@ -149,12 +150,12 @@ $$
 ::: fragment
 In practice, only the finite sample $y_{1:n}$ is observed:
 
-- The parameter $\Theta$ of the data distribution $f(\cdot \mid \Theta)$ cannot be pinned down exactly
-- Doob is now applied given $y_{1:n}$, with $\Theta \sim \pi(\cdot \mid y_{1:n})$
+- $\Theta$ remains uncertain: $\Theta \sim \pi(\cdot \mid y_{1:n})$
+- Simulate $Y_{n+1:N}$ and apply Doob given $y_{1:n}$
 :::
 
 ::: fragment
-[Simulate $Y_{n+1:N}$, so the limit of $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}]$ is a draw from $\pi(\cdot \mid y_{1:n})$]{.then}
+[The limit of $\bar\theta_N$ is a draw from the posterior $\pi(\cdot \mid y_{1:n})$]{.then}
 :::
 :::
 
@@ -252,20 +253,49 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 [Bayesian posterior predictive:<br>$p(y \mid y_{1:n}) = \int f(y \mid \theta)\, \pi(\theta \mid y_{1:n})\, d\theta$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 
 [**(2)** Update Rule for the Predictive Density]{style="color: #D9822B"}\
-[Add the simulated $Y_i$ to the data:<br>$p(y \mid y_{1:i}) \;\xleftarrow{\;+\,Y_i\;}\; p(y \mid y_{1:i-1})$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[Update the posterior predictive:<br>$p(y \mid y_{1:i}) \;\xleftarrow{\;+\,Y_i\;}\; p(y \mid y_{1:i-1})$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 
 [**(3)** Parameter of Interest]{style="color: #2F6DB5"}\
-[e.g. posterior mean $\bar\theta_N$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[e.g. mean, variance, quantiles, $\dots$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 :::
 ::::
 
 ## Posterior predictive resampling yields the traditional posterior
 
-<iframe class="embed" src="resources/martingale_posterior.html?embed&frozen&v=3" style="height: 560px"></iframe>
+**Example:** $Y \mid \theta \sim \mathcal N(\theta, 1)$, $\;\theta \sim \mathcal N(0, 1)$, $\;n = 10$ observations
 
-::: {style="padding-top: 0.6em"}
-[Why does the predictive resampling posterior coincide with the analytical posterior $\pi(\theta \mid y_{1:n})$?]{.then}
+:::: {.columns style="margin-top: 0.4em"}
+::: {.column width="49%"}
+::: box
+[**Traditional Bayes (prior × likelihood)**]{style="color: #2F2F2F"}
+
+- Derive posterior: $\theta \mid y_{1:n} \sim \mathcal N\big(\bar\theta_n, \tfrac{1}{n+1}\big)$
+- Calculate $\bar\theta_n = \tfrac{1}{n+1}\sum_{i=1}^{n} y_i$
 :::
+:::
+::: {.column width="2%"}
+:::
+::: {.column .fragment fragment-index="1" width="49%"}
+::: box
+[**Predictive Bayes (predictive rule)**]{style="color: #2F2F2F"}
+
+- Impute new observations $Y_{n+1:N}$
+- Calculate $\bar\theta_N$ and repeat $B$ times
+:::
+:::
+::::
+
+:::: {.fragment fragment-index="2" style="display: flex; align-items: center; justify-content: center; gap: 1.5em; margin-top: 0.4em"}
+::: {style="flex: 0 0 52%"}
+![](resources/posterior_match.svg){.nostretch style="width: 100%; margin: 0; display: block"}
+:::
+
+::: {style="font-size: 0.6em; line-height: 1.35"}
+[]{style="display: inline-block; width: 1.4em; border-top: 3px dashed #2F2F2F; vertical-align: middle; margin-right: 0.4em"}Traditional Bayes: mean 1.840, sd 0.302
+
+[]{style="display: inline-block; width: 1.4em; border-top: 4px solid #00883A; vertical-align: middle; margin-right: 0.4em"}Predictive Bayes: mean 1.837, sd 0.303
+:::
+::::
 
 ## Exchangeable data links the predictive rule to prior × likelihood
 
@@ -273,7 +303,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 - **de Finetti \[4\]:** infinite exchangeable sequences have an implicit prior $\times$ likelihood representation
 
 ::: {.fragment fragment-index="2"}
-- Predictive resampling with the Bayesian posterior predictive generates an exchangeable sequence $Y_{n+1}, Y_{n+2}, \dots$ \[5\]
+- Sampling with the posterior predictive generates an exchangeable sequence $Y_{n+1}, Y_{n+2}, \dots$ \[5\]
 :::
 
 ::: {.fragment fragment-index="1" style="margin-top: 0.8em; font-size: 0.92em"}
@@ -283,7 +313,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 $$
 {\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
 \phantom{{\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
-{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
+{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
 {\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}}
 $$
@@ -294,7 +324,7 @@ $$
 $$
 \phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
-{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
+{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}}
 {\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}
 $$
@@ -305,7 +335,7 @@ $$
 $$
 \phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}}
-{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
+{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
 \phantom{{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}}
 $$
@@ -316,7 +346,7 @@ $$
 $$
 \phantom{{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
-\phantom{{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint probability} \\ \text{of imputed data}}}}
+\phantom{{\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
 {\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}}
 $$
@@ -329,10 +359,10 @@ $$
 :::
 
 ::: {.fragment fragment-index="6"}
-- Hence $\Theta \sim \pi(\cdot \mid y_{1:n})$ and $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
+- Implicitly, $\Theta \sim \pi(\cdot \mid y_{1:n})$ and $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
 :::
 
-[Based on Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s., so the limit is a draw from the posterior]{.then .fragment fragment-index="7"}
+[Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s.]{.then .fragment fragment-index="7"}
 
 ## {.answer}
 
@@ -631,7 +661,7 @@ $$
 **(2) $E[\Theta \mid Y_{1:\infty}]$ coincides with $\Theta$**
 :::
 
-- Obtained via the identifiability assumption of $f_\theta$
+- Obtained via the identifiability assumption of $f_\theta$ ($\Theta$ can be identified from the complete data)
 ::::
 
 ## Predictive resampling for a variance parameter {.appendix visibility="uncounted"}
