@@ -36,10 +36,14 @@ $lmu-m-accent:    #b9e0c4;   // light green on dark green (kicker)
 .reveal .slides section.slide > h2 {
   margin-top: 31px;
 }
-// math in a title must not make the line taller (would push the title down)
-.reveal .slides section.slide > h1 .katex,
-.reveal .slides section.slide > h2 .katex {
-  line-height: 0;
+// math in a title must not make the line taller (would push the title down);
+// no line-height: 0 here, Safari then puts subscripts on the baseline
+.reveal .slides section.slide > h1 .math,
+.reveal .slides section.slide > h2 .math {
+  display: inline-block;
+  line-height: 1.2;
+  margin-top: -0.5em;
+  margin-bottom: -0.5em;
 }
 .reveal .subtitle { color: $lmu-grey; }
 
