@@ -23,7 +23,7 @@ format:
     footer: "[Alexander Winterstetter]{} [Predictive Bayesian Inference]{} [{{< meta date >}}]{}"
 ---
 
-## Traditional Bayesian inference
+## Traditional Bayesian inference {.tight}
 
 ::: {style="padding-top: 1em"}
 **Posterior distribution**
@@ -44,7 +44,7 @@ $\displaystyle p(y \mid y_{1:n}) = \int f(y \mid \theta)\, \pi(\theta \mid y_{1:
 - often computationally expensive approximations (e.g. MCMC) are necessary
 :::
 
-## Traditional vs. predictive Bayesian inference
+## Traditional vs. predictive Bayesian inference {.tight}
 
 ::: {style="padding-top: 2em; font-size: 0.85em"}
 ::: box
@@ -90,7 +90,7 @@ $$
 [Diagram adapted from \[1\]]{.source}
 :::
 
-## Table of contents
+## Table of contents {.tight}
 
 ::: {.agenda style="padding-top: 1em"}
 1. How does predictive Bayes obtain a posterior?
@@ -103,7 +103,7 @@ $$
 
 How does predictive Bayes obtain a posterior?
 
-## Two approaches to Bayesian uncertainty quantification
+## Two approaches to Bayesian uncertainty quantification {.tight}
 
 ![](resources/posterior.svg){.nostretch width=40% fig-align="center"}
 
@@ -124,7 +124,7 @@ How does predictive Bayes obtain a posterior?
 ::: box
 [**Predictive Bayes**]{style="color: #2F2F2F"}
 
-- Missing data $Y_{n+1:\infty}$ is sampled
+- Missing data $Y_{n+1:\infty}$ is random
 - $\Theta = g(y_{1:n}, Y_{n+1:\infty})$ is a function of the data
 
 **Source of uncertainty:** missing observations
@@ -204,20 +204,16 @@ When do predictive and traditional Bayes yield the same posterior?
 ```{=html}
 <style>
 .pr-split .pr-algo    { position: relative; }
-.pr-note              { position: absolute; left: calc(100% + 3em); white-space: nowrap;
-                        color: #8C8C8C; }
-.pr-note .tri         { font-size: 0.7em; margin-right: 0.4em; }
 .pr-choices ul        { margin-top: 0; margin-bottom: 0; }
 section:has(.pr-go.visible) .pr-c1 { color: #00883A; }
 section:has(.pr-go.visible) .pr-c2 { color: #D9822B; }
 section:has(.pr-go.visible) .pr-c3 { color: #2F6DB5; }
 .pr-split .pr-choices { opacity: 0; visibility: hidden; }
-section:has(.pr-go.visible) .pr-note              { opacity: 0; }
 section:has(.pr-go.visible) .pr-split .pr-choices { opacity: 1; visibility: visible; }
 </style>
 ```
 
-<!-- step 1: notes fade out, design choices fade in -->
+<!-- step 1: design choices fade in -->
 ::: {style="display: none"}
 []{.fragment .pr-go fragment-index="1"}
 :::
@@ -234,12 +230,12 @@ For $b = 1, \dots, B$:
 For $i = n+1, \dots, N$:
 
 ::: {style="padding-left: 1.5em"}
-Sample $Y_i \sim P_{i-1}$[[▷]{.tri}impute the next observation]{.pr-note}
+Sample $Y_i \sim P_{i-1}$
 
-Update [$P_i \leftarrow \{P_{i-1}, Y_i\}$]{.pr-c2}[[▷]{.tri}update the predictive with the new observation]{.pr-note}
+Update [$P_i \leftarrow \{P_{i-1}, Y_i\}$]{.pr-c2}
 :::
 
-Evaluate $\theta_N^{(b)} =$ [$\theta$]{.pr-c3}$(y_{1:n}, Y_{n+1:N})$[[▷]{.tri}compute the parameter on the completed data]{.pr-note}
+Evaluate $\theta_N^{(b)} =$ [$\theta$]{.pr-c3}$(y_{1:n}, Y_{n+1:N})$
 :::
 
 Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
@@ -270,30 +266,38 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 [**Traditional Bayes (prior × likelihood)**]{style="color: #2F2F2F"}
 
 - Derive posterior: $\theta \mid y_{1:n} \sim \mathcal N\big(\bar\theta_n, \tfrac{1}{n+1}\big)$
-- Calculate $\bar\theta_n = \tfrac{1}{n+1}\sum_{i=1}^{n} y_i$
+- Calculate $\bar\theta_n = E[\theta \mid y_{1:n}] = \tfrac{1}{n+1}\sum_{i=1}^{n} y_i$
 :::
 :::
 ::: {.column width="2%"}
 :::
-::: {.column .fragment fragment-index="1" width="49%"}
+::: {.column width="49%"}
 ::: box
 [**Predictive Bayes (predictive rule)**]{style="color: #2F2F2F"}
 
-- Impute new observations $Y_{n+1:N}$
-- Calculate $\bar\theta_N$ and repeat $B$ times
+:::: {style="display: flex; align-items: center; gap: 0.4em; margin-top: -0.4em"}
+::: {style="white-space: nowrap"}
+- Impute missing observations $Y_{n+1:N}$
+- Calculate $\bar\theta_N$
+:::
+
+::: {style="white-space: nowrap; --r-block-margin: 0px"}
+$\left.\vphantom{\rule{0pt}{1.6em}\rule[-1.3em]{0pt}{0pt}}\right\}$ $B$ times
+:::
+::::
 :::
 :::
 ::::
 
-:::: {.fragment fragment-index="2" style="display: flex; align-items: center; justify-content: center; gap: 1.5em; margin-top: 0.4em"}
+:::: {.fragment fragment-index="1" style="display: flex; align-items: center; justify-content: center; gap: 1.5em; margin-top: 0.4em"}
 ::: {style="flex: 0 0 52%"}
 ![](resources/posterior_match.svg){.nostretch style="width: 100%; margin: 0; display: block"}
 :::
 
-::: {style="font-size: 0.6em; line-height: 1.35"}
-[]{style="display: inline-block; width: 1.4em; border-top: 3px dashed #2F2F2F; vertical-align: middle; margin-right: 0.4em"}Traditional Bayes: mean 1.840, sd 0.302
+::: {style="font-size: 0.73em; line-height: 1.35; white-space: nowrap; --r-block-margin: 10px"}
+[]{style="display: inline-block; width: 2.2em; border-top: 3px dashed #2F2F2F; vertical-align: middle; margin-right: 0.7em"}Traditional Bayes (mean 1.84, sd 0.30)
 
-[]{style="display: inline-block; width: 1.4em; border-top: 4px solid #00883A; vertical-align: middle; margin-right: 0.4em"}Predictive Bayes: mean 1.837, sd 0.303
+[]{style="display: inline-block; width: 2.2em; border-top: 4px solid #00883A; vertical-align: middle; margin-right: 0.7em"}Predictive Bayes (mean 1.84, sd 0.30)
 :::
 ::::
 
@@ -380,21 +384,23 @@ $$
 
 Which predictive rules yield a valid posterior?
 
-## Requirements on the predictive rule for a valid posterior
+## Requirements on the predictive rule for a valid posterior {.tight}
 
-- Specify 1-step-ahead predictive distributions without requiring an implicit prior $\times$ likelihood representation
-
-  $$
-  (P_i)_{i \ge n} \quad \text{with} \quad P_i(y) = P(Y_{i+1} \le y \mid y_{1:i})
-  $$
-
-[Predictive resampling still produces a distribution for $\theta$, but now its validity is no longer guaranteed by Bayes' theorem]{.then}
-
-::: {style="margin-top: 2.2em"}
-- **Predictive coherence** \[1\]: a posterior is valid when the predictives $P_i(y)$ meet the following conditions
+::: {style="padding-top: 1.2em"}
+Specify 1-step-ahead predictive distributions without requiring an implicit prior $\times$ likelihood representation
 :::
 
-:::: {.columns style="margin-top: 0.6em"}
+$$
+(P_i)_{i \ge n} \quad \text{with} \quad P_i(y) = P(Y_{i+1} \le y \mid y_{1:i})
+$$
+
+[Predictive resampling still produces a posterior, but Bayes' theorem no longer guarantees a valid posterior]{.bang}
+
+::: {.fragment fragment-index="1" style="margin-top: 2.2em"}
+**Predictive coherence** \[1\]: a posterior is valid when the predictives $P_i(y)$ meet the following conditions
+:::
+
+:::: {.columns .fragment fragment-index="1" style="margin-top: 0.6em"}
 ::: {.column width="49%"}
 ::: {.box style="height: 100%; box-sizing: border-box; margin: 0"}
 [**Condition 1 (Existence)**]{style="color: #2F2F2F"}
@@ -413,7 +419,7 @@ $E[P_\infty(y) \mid y_{1:n}] = P_n(y)$
 :::
 ::::
 
-## Without coherence, paths diverge or settle away from $\bar\theta_n$
+## Without coherence, paths diverge or settle away from $\bar\theta_n$ {.tight}
 
 ::: {style="padding-top: 1.2em"}
 ![](resources/conditions.svg){.nostretch width=100% fig-align="center"}
@@ -437,12 +443,12 @@ $E[P_i(y) \mid y_{1:i-1}] = P_{i-1}(y) \;\; \forall y$
 $\Leftrightarrow$
 :::
 ::: {.column width="46%"}
-::: {.box .fragment fragment-index="2"}
+::: {.box .fragment fragment-index="2" style="position: relative"}
 [**Imputed $Y_{n+1}, Y_{n+2}, \dots$ are c.i.d.** \[7\]]{style="color: #2F2F2F"}
 
 $P(Y_{i+k} \le y \mid y_{1:i}) = P_i(y) \;\; \forall k \ge 1$
 
-[Exchangeable observations $\subset$ c.i.d. observations]{style="font-size: 0.85em; color: #626468"}
+[Exchangeable observations $\subset$ c.i.d. observations]{style="font-size: 0.85em; color: #626468"}[c.i.d.: conditionally identically distributed]{style="position: absolute; left: 0; top: calc(100% + 0.4em); font-size: 0.85em; color: #626468"}
 :::
 :::
 ::::
@@ -467,7 +473,7 @@ Predictive resampling yields a<br>**valid posterior** \[1, 7\]
 :::
 ::::
 
-## Each resampled path converges to its own limit $F_\infty$
+## Each resampled path converges to its own limit $F_\infty$ {.tight}
 
 <iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=55" style="height: 570px; max-width: 100%"></iframe>
 
@@ -496,8 +502,8 @@ $$
 - $\Pi(F_\infty \mid y_{1:n})$: distribution of $F_\infty$ given the observed data, implied by the predictives
 :::
 
-::: fragment
-- In practice we stop at a finite horizon $N$:
+::: {.box .fragment style="margin-top: 1.2em"}
+[**Finite-horizon version ($N < \infty$)**]{style="color: #2F2F2F"}
 
 $$
 \Pi_N(\theta_N \le t \mid y_{1:n}) = \int \mathbb{1}\{\theta(F_N) \le t\}\; p(y_{n+1:N} \mid y_{1:n})\, dy_{n+1:N}
@@ -518,7 +524,7 @@ $$
 
 Practical Application
 
-## Observation noise and model uncertainty drive the PPD width
+## Observation noise and model uncertainty drive the PPD width {.tight}
 
 - A black-box model (TabICL \[8\]) generates a posterior predictive density (PPD) for $y$ given $x$
 
@@ -530,35 +536,42 @@ Practical Application
 [PPD alone cannot identify model uncertainty \[9\]]{.then .fragment}
 :::
 
-## Martingale posteriors identify model uncertainty
+## Use martingale posteriors to identify model uncertainty
 
-::: {.incremental style="margin-top: 2.2em; padding-left: 0.6em"}
-(1) Start with the PPD $P_n(y \mid x)$ from the black-box model
+Adapted predictive resampling algorithm:
 
-(2) Impute $Y_i \sim P_{i-1}(\cdot \mid x)$ and update the predictive until it converges to $P_\infty(y \mid x)$ \[9\]:
-
-    $$
-    P_i(y) = (1-\alpha_i)\, \underbrace{P_{i-1}(y)}_{\text{old predictive}} + \alpha_i\, \underbrace{H_\rho\big(P_{i-1}(y),\, P_{i-1}(Y_i)\big)}_{\text{smoothed step at new draw } Y_i}
-    $$
-
-(3) Calculate the median $\theta$ of $P_\infty(y \mid x)$ and repeat $B$ times to get an ensemble of medians
+::: {style="margin-top: 1.4em; padding-left: 0.6em; --r-block-margin: 34px"}
+::: {}
+**(1) Initial Predictive Density**\
+PPD $P_n(y \mid x)$ from the black-box model
 :::
 
-[Spread of the median $\theta$ across runs approximates model uncertainty]{.then .fragment style="margin-top: 1.2em"}
-
-## Resulting credible intervals for the median
-
-![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
-
-::: {.incremental style="margin-top: -0.6em"}
-- Same coverage as the optimal Bayesian posterior, with only slightly wider CIs
+::: {}
+**(2) Update Rule for the Predictive Density**\
+Copula-based update that fulfills the martingale property \[9\]
 :::
 
-[Use martingale posteriors for uncertainty quantification of black-box models]{.then .fragment}
+::: {}
+**(3) Parameter of Interest**\
+Median $\theta$ of the limit $P_\infty(y \mid x)$
+:::
+:::
 
-[Only the predictive rule was designed ($P_n$ from TabICL + copula update), no explicit prior $\times$ likelihood]{.bang .fragment}
+[Each run yields a plausible realization $P_\infty(y \mid x)$ of the true $P(y \mid x)$]{.dot .fragment style="margin-top: 1.2em"}
 
-## Discussion & limitations
+[Spread of the median $\theta$ across runs approximates model uncertainty]{.then .fragment}
+
+## Martingale posterior approximates actual Bayesian uncertainty
+
+```{=html}
+<div style="width: 96%; margin: 0 auto">
+  <img src="resources/runs_point_3.svg" style="display: block; width: 100%; max-width: none; max-height: none; margin: 0">
+</div>
+```
+
+[Posterior obtained from the predictive rule alone, without specifying prior $\times$ likelihood]{.then .fragment}
+
+## Discussion & limitations {.tight}
 
 :::: {style="padding-top: 0.9em"}
 ::: box
@@ -566,7 +579,7 @@ Practical Application
 
 - Limits $P_\infty$ can be computed in parallel, reducing computation time \[10\]
 - Only the predictive rule needs to be designed, so no prior $\times$ likelihood has to be chosen
-- Mirrors Bayesian learning by updating beliefs directly on observables instead of latent parameters, without requiring exchangeability \[1, 5\]
+- Mirrors Bayesian learning by updating beliefs directly on observables instead of latent parameters \[1, 5\]
 :::
 
 ::: box
@@ -578,14 +591,14 @@ Practical Application
 :::
 ::::
 
-## Predictive Bayesian inference
+## Uncertainty about $\Theta$ is uncertainty about missing data {.tight}
 
 :::: {style="padding-top: 0.9em"}
 ::: box
 [**Theoretical Foundations**]{style="color: #2F2F2F"}
 
 - Predictive Bayesian inference treats the missing observations $Y_{n+1:\infty}$ as the source of uncertainty
-- $Y_{n+1:\infty}$ is simulated using the predictive resampling algorithm
+- $Y_{n+1:\infty}$ is imputed using the predictive resampling algorithm
 - By Doob, predictive resampling using the posterior predictive recovers $\pi(\theta \mid y_{1:n})$
 - A predictive rule $P_i(y)$ satisfying the martingale property produces the martingale posterior
 - Martingale posteriors generalize traditional Bayes by not needing a prior $\times$ likelihood representation
@@ -595,7 +608,6 @@ Practical Application
 [**Practical Application**]{style="color: #2F2F2F"}
 
 - Uncertainty quantification for black-box models \[9\]
-- Fast posterior sampling as an alternative to MCMC \[1, 10\]
 :::
 ::::
 
@@ -660,12 +672,12 @@ $$
 - Obtained via the identifiability assumption of $f_\theta$ ($\Theta$ can be identified from the complete data)
 ::::
 
-## Predictive resampling for a variance parameter {.appendix visibility="uncounted"}
+## Predictive resampling for a variance parameter {.appendix .tight visibility="uncounted"}
 [$Y \mid \sigma^2 \sim \mathcal N(0, \sigma^2)$, $\sigma^2 \sim \mathrm{IG}(3, 2)$: here $\theta = \sigma^2$, so $\bar\theta_N$ is a posterior mean, not a data average]{.subtitle}
 
 <iframe class="embed" src="resources/martingale_posterior_variance.html?embed&frozen&v=3"></iframe>
 
-## Implications for generalization capabilities {.appendix visibility="uncounted"}
+## Implications for generalization capabilities {.appendix .tight visibility="uncounted"}
 [Every exchangeable sequence is c.i.d., but not every c.i.d. sequence is exchangeable]{.subtitle}
 
 - Predictive Bayes imposes a weaker condition on the predicted observations for obtaining valid posteriors
@@ -691,7 +703,20 @@ $$
 
 [PPD alone cannot tell noisy data from model uncertainty \[9\]]{.then}
 
-## The copula update step {.appendix visibility="uncounted"}
+## PPD is much wider than the posterior of the median {.appendix .tight visibility="uncounted"}
+
+![](resources/runs_point_ppd.svg){.nostretch width=96% fig-align="center" style="margin-top: 0.6em"}
+
+[Most of the PPD width at $x = 1$ is observation noise, not model uncertainty]{.then}
+
+## Credible intervals for the median across $x$ {.appendix .tight visibility="uncounted"}
+
+![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
+
+- Optimal: exact Bayesian posterior, AMP: martingale posterior
+- One simulated dataset, coverage over 25 values of $x$
+
+## The copula update step {.appendix .tight visibility="uncounted"}
 [One update of the predictive at a fixed $x$: probability mass moves towards the new draw $Y_i$ \[1, 9\]]{.subtitle}
 
 $$

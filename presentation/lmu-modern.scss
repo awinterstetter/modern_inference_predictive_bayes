@@ -265,3 +265,10 @@ $lmu-m-accent:    #b9e0c4;   // light green on dark green (kicker)
   tbody tr:nth-child(odd),
   tbody tr:nth-child(even) { background: transparent; }
 }
+
+// KaTeX sets math at 1.21em, which makes capitals taller than the sans-serif text
+.reveal .katex { font-size: 1.1em; }
+
+// Content starts 40px lower than the logo needs, so slides are less top-heavy.
+// Full slides opt out:   ## Title {.tight}
+.reveal .slides section.slide:not(.tight)::before { margin-bottom: 70px; }
