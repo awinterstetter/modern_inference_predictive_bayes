@@ -142,20 +142,21 @@ Let $\Theta \sim \pi$ and $Y_1, Y_2, \dots \mid \Theta \overset{iid}{\sim} f(\cd
 If $f_\theta$ is measurable and identifiable,
 
 $$
-\bar\theta_N = E[\Theta \mid Y_{1:N}] = \int \theta\, \pi(\theta \mid Y_{1:N})\, d\theta \;\longrightarrow\; \Theta \quad \text{a.s.} \qquad \text{for } N \to \infty
+\bar\theta_N = E[\Theta \mid Y_{1:N}] \;\longrightarrow\; \Theta \quad \text{a.s.} \qquad \text{for } N \to \infty
 $$
 :::
 
 ::: {style="padding-top: 0.6em"}
 ::: fragment
-In practice, only the finite sample $y_{1:n}$ is observed:
-
-- $\Theta$ remains uncertain: $\Theta \sim \pi(\cdot \mid y_{1:n})$
-- Simulate $Y_{n+1:N}$ and apply Doob given $y_{1:n}$
+Given only $y_{1:n}$, $\Theta$ remains uncertain: $\;\Theta \sim \pi(\cdot \mid y_{1:n})$
 :::
 
-::: fragment
-[The limit of $\bar\theta_N$ is a draw from the posterior $\pi(\cdot \mid y_{1:n})$]{.then}
+::: {.fragment style="margin-top: 0.8em; --r-block-margin: 12px"}
+**Uncertainty quantification of $\Theta$:**
+
+**(1)** Impute $Y_{n+1:N}$
+
+**(2)** Compute $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta \sim \pi(\cdot \mid y_{1:n})$
 :::
 :::
 
@@ -190,7 +191,9 @@ window.addEventListener('load', () => {
 ::: qa
 [How does predictive Bayes obtain a posterior?]{.asked}
 
-[Simulating the missing observations $Y_{n+1:\infty}$ yields the posterior $\pi(\theta \mid y_{1:n})$]{.then}
+[Each imputation of the missing observations $Y_{n+1:\infty}$ yields one draw of $\Theta$]{.dot}
+
+[Repeated imputation yields the posterior $\pi(\theta \mid y_{1:n})$]{.then}
 :::
 
 ## {.question data-q="2"}
@@ -278,7 +281,7 @@ Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 :::: {style="display: flex; align-items: center; gap: 0.4em; margin-top: -0.4em"}
 ::: {style="white-space: nowrap"}
 - Impute missing observations $Y_{n+1:N}$
-- Calculate $\bar\theta_N$
+- Calculate $\bar\theta_N$ for path $b$
 :::
 
 ::: {style="white-space: nowrap; --r-block-margin: 0px"}
