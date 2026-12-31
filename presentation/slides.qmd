@@ -289,7 +289,7 @@ $\left.\vphantom{\rule{0pt}{1.6em}\rule[-1.3em]{0pt}{0pt}}\right\}$ $B$ times
 :::
 ::::
 
-:::: {.fragment fragment-index="1" style="display: flex; align-items: center; justify-content: center; gap: 1.5em; margin-top: 0.4em"}
+:::: {style="display: flex; align-items: center; justify-content: center; gap: 1.5em; margin-top: 0.4em"}
 ::: {style="flex: 0 0 52%"}
 ![](resources/posterior_match.svg){.nostretch style="width: 100%; margin: 0; display: block"}
 :::
@@ -475,10 +475,10 @@ Predictive resampling yields a<br>**valid posterior** \[1, 7\]
 
 ## Each resampled path converges to its own limit $F_\infty$ {.tight}
 
-<iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=55" style="height: 570px; max-width: 100%"></iframe>
+<iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=56" style="height: 570px; max-width: 100%"></iframe>
 
 ::: {style="display: none"}
-[]{.fragment .mp-step fragment-index="1"}[]{.fragment .mp-step fragment-index="2"}[]{.fragment .mp-step fragment-index="3"}[]{.fragment .mp-step fragment-index="5"}[]{.fragment .mp-step fragment-index="6"}[]{.fragment .mp-step fragment-index="7"}[]{.fragment .mp-step fragment-index="8"}[]{.fragment .mp-step fragment-index="9"}[]{.fragment .mp-step fragment-index="10"}
+[]{.fragment .mp-step fragment-index="1"}[]{.fragment .mp-step fragment-index="2"}[]{.fragment .mp-step fragment-index="3"}[]{.fragment .mp-step fragment-index="5"}[]{.fragment .mp-step fragment-index="6"}[]{.fragment .mp-step fragment-index="7"}[]{.fragment .mp-step fragment-index="8"}[]{.fragment .mp-step fragment-index="9"}
 :::
 
 ::: {style="display: grid; justify-items: start; align-items: baseline; text-align: left"}
