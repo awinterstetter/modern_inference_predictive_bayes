@@ -636,7 +636,7 @@ Appendix
 
 \[9\] Nagler, T. & Rügamer, D. (2025). Uncertainty quantification for prior-data fitted networks using martingale posteriors. *arXiv:2505.11325*.
 
-\[10\] Cortinovis, S., Battaglia, L., Holmes, C., Frazier, D. T. & Jewson, J. (2026). Variational predictive resampling. *arXiv:2605.11168*.
+\[10\] Battaglia, L., Cortinovis, S., Holmes, C., Frazier, D. T. & Jewson, J. (2026). Variational predictive resampling. *arXiv:2605.11168*.
 
 \[11\] Stone, C. J. (1982). Optimal global rates of convergence for nonparametric regression. *The Annals of Statistics*, 10(4), 1040–1053.
 
