@@ -52,13 +52,13 @@ $$
 \begin{array}{ccccccc}
   & & \mathclap{\textbf{Traditional Bayesian inference}} & & & & \\[1em]
 \underset{\text{likelihood}}{f(y \mid \theta)},\ \underset{\text{prior}}{\pi(\theta)}
-  & \xrightarrow[\mathclap{\text{Bayes}}]{\hspace{4.5em}}
+  & \xrightarrow[\mathclap{\text{Bayes' theorem}}]{\hspace{4.5em}}
   & \underset{\textbf{posterior}}{\boldsymbol{\pi(\theta \mid y_{1:n})}}
   & \xrightarrow[\mathclap{\text{predictive}}]{\hspace{4.5em}}
   & \underset{\text{posterior predictive}}{p(y \mid y_{1:n})}
   & & \\[-1.2em]
   & & \hphantom{\underset{\textbf{posterior}}{\boldsymbol{\pi(\theta \mid y_{1:n})}}}
-  & \hphantom{\xleftarrow[\mathclap{\substack{\text{impute new} \\ \text{observations}}}]{\hspace{4.5em}}}
+  & \hphantom{\xleftarrow[\mathclap{\text{impute } Y_{n+1:\infty}}]{\hspace{4.5em}}}
   & \hphantom{\underset{\text{updated predictive}}{p(y \mid y_{1:n})}}
   & \hphantom{\xleftarrow[\mathclap{\text{observe } y_{1:n}}]{\hspace{4.5em}}}
   & \hphantom{\underset{\text{initial predictive}}{p(y)}}
@@ -71,12 +71,12 @@ $$
 \begin{array}{ccccccc}
   & & & & \mathclap{\textbf{Predictive Bayesian inference}} & & \\[1em]
   & & \underset{\textbf{posterior}}{\boldsymbol{\pi(\theta \mid y_{1:n})}}
-  & \xleftarrow[\mathclap{\substack{\text{impute new} \\ \text{observations}}}]{\hspace{4.5em}}
+  & \xleftarrow[\mathclap{\text{impute } Y_{n+1:\infty}}]{\hspace{4.5em}}
   & \underset{\text{updated predictive}}{p(y \mid y_{1:n})}
   & \xleftarrow[\mathclap{\text{observe } y_{1:n}}]{\hspace{4.5em}}
   & \underset{\text{initial predictive}}{p(y)} \\[-1.2em]
 \hphantom{\underset{\text{likelihood}}{f(y \mid \theta)},\ \underset{\text{prior}}{\pi(\theta)}}
-  & \hphantom{\xrightarrow[\mathclap{\text{Bayes}}]{\hspace{4.5em}}}
+  & \hphantom{\xrightarrow[\mathclap{\text{Bayes' theorem}}]{\hspace{4.5em}}}
   & \hphantom{\underset{\textbf{posterior}}{\boldsymbol{\pi(\theta \mid y_{1:n})}}}
   & \hphantom{\xrightarrow[\mathclap{\text{predictive}}]{\hspace{4.5em}}}
   & \hphantom{\underset{\text{posterior predictive}}{p(y \mid y_{1:n})}}
