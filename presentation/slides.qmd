@@ -210,7 +210,7 @@ When do predictive and traditional Bayes yield the same posterior?
 
 
 
-# Predictive resampling simulates missing observations $Y_{n+1:\infty}$
+# Predictive resampling imputes the missing observations
 
 ```{=html}
 <style>
@@ -231,7 +231,7 @@ section:has(.pr-go.visible) .pr-split .pr-choices { opacity: 1; visibility: visi
 
 :::: {.pr-split style="display: flex; align-items: stretch; gap: 3em; margin-top: 2em"}
 ::: {.box .pr-algo style="margin: 0; align-self: flex-start; flex: 0 0 47%; box-sizing: border-box; font-size: 0.9em; --r-block-margin: 22px"}
-[**Algorithm: predictive resampling**]{style="color: #2F2F2F"}
+[**Predictive resampling**]{style="color: #2F2F2F"}
 
 Compute [$P_n$]{.pr-c1} from $y_{1:n}$; choose $B$ paths, horizon $N$
 
@@ -252,18 +252,23 @@ Evaluate $\theta_N^{(b)} =$ [$\theta$]{.pr-c3}$(y_{1:n}, Y_{n+1:N})$
 Return $\theta_N^{(1)}, \dots, \theta_N^{(B)}$
 :::
 
-::: {.pr-choices style="flex: 1; font-size: 0.9em; --r-block-margin: 0px; display: grid; grid-template-rows: repeat(4, auto); align-content: space-between; row-gap: 0.6em; padding: 0.5em 0"}
+::: {.pr-choices style="flex: 1; font-size: 0.9em; --r-block-margin: 0px; display: grid; grid-template-rows: repeat(3, auto); align-content: space-between; row-gap: 0.6em; padding: 0.5em 0"}
 **3 design choices**\
 [**(Traditional Bayesian inference)**]{.fragment fragment-index="2"}
 
+<!-- grey box: (1) and (2) together are the predictive rule -->
+::: {style="background: #F4F4F4; border-radius: 6px; margin-left: -0.7em; padding: 0.5em 0.7em; display: grid; row-gap: 0.6em"}
+[**Predictive rule**]{style="color: #2F2F2F"}
+
 [**(1)** Initial predictive distribution]{style="color: #00883A"}\
-[Bayesian posterior predictive:<br>$p(y \mid y_{1:n}) = \int f(y \mid \theta)\, \pi(\theta \mid y_{1:n})\, d\theta$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[Posterior predictive $p(y \mid y_{1:n})$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 
 [**(2)** Update rule for the predictive distribution]{style="color: #D9822B"}\
-[Update the posterior predictive:<br>$p(y \mid y_{1:i}) \;\xleftarrow{\;+\,Y_i\;}\; p(y \mid y_{1:i-1})$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[$p(y \mid y_{1:i}) \;\xleftarrow{\;+\,Y_i\;}\; p(y \mid y_{1:i-1})$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+:::
 
 [**(3)** Parameter of interest]{style="color: #2F6DB5"}\
-[e.g. mean, variance, quantiles, $\dots$]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
+[e.g. mean, variance, quantiles]{.fragment fragment-index="2" style="color: #2F2F2F; display: inline-block; margin-top: 0.35em"}
 :::
 ::::
 
@@ -312,7 +317,7 @@ $\left.\vphantom{\rule{0pt}{1.6em}\rule[-1.3em]{0pt}{0pt}}\right\}$ $B$ times
 :::
 ::::
 
-## Exchangeable data links the predictive rule to prior × likelihood
+## Exchangeable imputations recover the traditional posterior
 
 - **Exchangeability:** $p(y_1, \dots, y_n) = p(y_{\sigma(1)}, \dots, y_{\sigma(n)})$ for all $n$ and every reordering $\sigma$
 
@@ -324,38 +329,38 @@ $\left.\vphantom{\rule{0pt}{1.6em}\rule[-1.3em]{0pt}{0pt}}\right\}$ $B$ times
 - **de Finetti \[4\]:** infinite exchangeable sequences have an implicit prior $\times$ likelihood representation
 :::
 
-::: {.fragment fragment-index="1" style="margin-top: 0.8em; font-size: 0.92em"}
+::: {.fragment fragment-index="1" style="margin: 0.8em 0; padding: 0.1em 0.7em 0.4em; background: #F4F4F4; border-radius: 6px; font-size: 0.92em"}
 ::: r-stack
 <!-- step 1: predictive rule (left) -->
 ::: {}
 $$
-{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}
+{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#6E6E6E}{\text{(posterior predictive)}}}}}
 \phantom{{\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
 {\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
-{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}}
+{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#6E6E6E}{\text{posterior for observed data}}}}}\, d\theta}}
 $$
 :::
 
 <!-- step 2: chain rule = joint -->
 ::: {.fragment fragment-index="2"}
 $$
-\phantom{{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}}
+\phantom{{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#6E6E6E}{\text{(posterior predictive)}}}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
 {\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}
 \phantom{{\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
-{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}}
+{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#6E6E6E}{\text{posterior for observed data}}}}}\, d\theta}}
 $$
 :::
 
 <!-- step 3: de Finetti (exchangeable) = prior x likelihood (right) -->
 ::: {.fragment fragment-index="3"}
 $$
-\phantom{{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#8C8C8C}{\text{(posterior predictive)}}}}}
+\phantom{{\prod\nolimits_{i=n+1}^{N} \underbrace{\vphantom{\int} p(y_i \mid y_{1:i-1})}_{\substack{\text{predictive rule} \\ \textcolor{#6E6E6E}{\text{(posterior predictive)}}}}}
 {\;\;\overset{\text{chain rule}}{\rule{0pt}{0.95em}=}\;\;}
 {\underbrace{\vphantom{\int} p(y_{n+1}, \dots, y_N \mid y_{1:n})}_{\substack{\text{joint density} \\ \text{of imputed data}}}}}
 {\;\;\overset{\substack{\text{de Finetti} \\ \text{(exchangeable)}}}{\rule{0pt}{0.95em}=}\;\;}
-{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#8C8C8C}{\text{posterior for observed data}}}}}\, d\theta}
+{\int \underbrace{\vphantom{\int} \prod\nolimits_{i=n+1}^{N} f(y_i \mid \theta)}_{\mathclap{\text{likelihood}}}\, \underbrace{\vphantom{\int} \pi(\theta \mid y_{1:n})}_{\mathclap{\substack{\text{prior for imputed data} \\ \textcolor{#6E6E6E}{\text{posterior for observed data}}}}}\, d\theta}
 $$
 :::
 :::
@@ -366,10 +371,10 @@ $$
 :::
 
 ::: {.fragment fragment-index="4"}
-- Implicitly, $\Theta \sim \pi(\cdot \mid y_{1:n})$ and $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
+- Hence, $\Theta \sim \pi(\cdot \mid y_{1:n})$ and $Y_{n+1}, Y_{n+2}, \dots \mid \Theta \overset{iid}{\sim} f(\cdot \mid \Theta)$
 :::
 
-[Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s.]{.then .fragment fragment-index="5"}
+[Doob \[2\]: $\bar\theta_N = E[\Theta \mid y_{1:n}, Y_{n+1:N}] \longrightarrow \Theta$ a.s. (draw from the posterior)]{.then .fragment fragment-index="5"}
 
 ## {.answer}
 
@@ -380,7 +385,7 @@ $$
 
 [Imputed sequence $Y_{n+1}, Y_{n+2}, \dots$ becomes **exchangeable**]{.then}
 
-[Predictive resampling recovers the implicit posterior $\pi(\theta \mid y_{1:n})$]{.then}
+[Predictive resampling recovers the traditional posterior $\pi(\theta \mid y_{1:n})$]{.then}
 :::
 
 ## {.question data-q="3"}
@@ -397,7 +402,7 @@ $$
 (P_i)_{i \ge n} \quad \text{with} \quad P_i(y) = P(Y_{i+1} \le y \mid y_{1:i})
 $$
 
-[Predictive resampling still produces a posterior, but Bayes' theorem no longer guarantees a valid posterior]{.bang}
+[Bayes' theorem no longer guarantees that the resulting posterior is valid \[1\]]{.bang}
 
 ::: {.fragment fragment-index="1" style="margin-top: 2.2em"}
 **Predictive coherence** \[1\]: a posterior is valid when the predictives $P_i(y)$ meet the following conditions
@@ -476,7 +481,7 @@ Predictive resampling yields a<br>**valid posterior** \[1, 7\]
 :::
 ::::
 
-## Each resampled path converges to its own limit $F_\infty$ {.tight}
+## Each path converges to its own population distribution $F_\infty$ {.tight}
 
 <iframe class="embed mp-steps" src="resources/pf_limit.html?steps&v=57" style="height: 570px; max-width: 100%"></iframe>
 
@@ -493,7 +498,7 @@ Predictive resampling yields a<br>**valid posterior** \[1, 7\]
 ## Distribution of $F_\infty$ induces the martingale posterior
 
 ::: {.box style="margin-top: 1.5em"}
-[**Definition (martingale posterior)** \[1\]]{style="color: #2F2F2F"}
+[**Martingale posterior** \[1\]]{style="color: #2F2F2F"}
 
 $$
 \Pi_\infty(\theta_\infty \le t \mid y_{1:n}) = \int \mathbb{1}\{\theta(F_\infty) \le t\}\; d\Pi(F_\infty \mid y_{1:n})
@@ -518,7 +523,7 @@ $$
 ::: qa
 [Which predictive rules yield a valid posterior?]{.asked}
 
-[If the predictives form a martingale, the conditions for predictive coherence are met]{.then}
+[If the predictives form a martingale, the conditions for predictive coherence are met]{.dot}
 
 [The resulting posterior is obtained without relying on a prior $\times$ likelihood representation]{.then}
 :::
@@ -531,7 +536,7 @@ Practical application
 
 - A black-box model (TabICL \[8\]) generates a posterior predictive distribution (PPD) for $y$ given $x$
 
-![](resources/ppd_point.png){.nostretch width=50% fig-align="center"}
+![](resources/ppd_point.png){.nostretch width=45% fig-align="center"}
 
 ::: {style="margin-top: -0.8em"}
 - The spread of the PPD reflects observation noise in $y$ and **model uncertainty about $\boldsymbol{p(y \mid x)}$** \[9\]
@@ -541,28 +546,27 @@ Practical application
 
 ## Use martingale posteriors to identify model uncertainty
 
-Adapted predictive resampling algorithm:
+::: {.box style="margin-top: 1.5em"}
+[**Predictive rule**]{style="color: #2F2F2F"}
 
-::: {style="margin-top: 1.4em; padding-left: 0.6em; --r-block-margin: 34px"}
-::: {}
-**(1) Initial predictive distribution**\
-PPD $P_n(y \mid x)$ from the black-box model
+- Initial predictive distribution: PPD $P_n(y \mid x)$ from TabICL
+- Copula-based update rule for the predictive (fulfills the martingale property) \[9\]
 :::
 
-::: {}
-**(2) Update rule for the predictive distribution**\
-Copula-based update that fulfills the martingale property \[9\]
+::: {style="margin-top: 1.6em; font-size: 1.05em; --r-block-margin: 0px"}
+$$
+P_n(y \mid x)
+\;\xrightarrow{\hspace{3.45em}\mathclap{\text{impute } Y_{n+1},\, Y_{n+2},\, \dots}\hspace{3.45em}}\;
+P_\infty^{(b)}(y \mid x)
+\;\xrightarrow{\hspace{3.45em}\mathclap{\text{median}}\hspace{3.45em}}\;
+\theta^{(b)}
+\quad b = 1, \dots, B
+$$
 :::
 
-::: {}
-**(3) Parameter of interest**\
-Median $\theta$ of the limit $P_\infty(y \mid x)$
-:::
-:::
+[Each limit $P_\infty^{(b)}(y \mid x)$ is a plausible version of the true $P(y \mid x)$]{.dot style="margin-top: 1.5em"}
 
-[Each limit $P_\infty(y \mid x)$ is a plausible version of the true $P(y \mid x)$]{.dot .fragment style="margin-top: 1.2em"}
-
-[Spread of the median $\theta$ across $B$ paths approximates model uncertainty]{.then .fragment}
+[Spread of the median $\theta$ across $B$ paths approximates model uncertainty]{.then}
 
 ## Martingale posterior approximates actual Bayesian uncertainty
 
@@ -572,7 +576,7 @@ Median $\theta$ of the limit $P_\infty(y \mid x)$
 </div>
 ```
 
-[Posterior obtained from the predictive rule alone, without specifying prior $\times$ likelihood]{.then .fragment}
+[In this example, the spread of the martingale posterior is close to that of the exact Bayesian posterior]{.then .fragment}
 
 ## Discussion & limitations {.tight}
 
@@ -581,8 +585,8 @@ Median $\theta$ of the limit $P_\infty(y \mid x)$
 [**Advantages**]{style="color: #2F2F2F"}
 
 - Limits $P_\infty$ can be computed in parallel, reducing computation time \[10\]
-- Only the predictive rule needs to be designed, so no prior $\times$ likelihood has to be chosen
-- Mirrors Bayesian learning by updating beliefs directly on observables instead of latent parameters \[1, 5\]
+- No prior $\times$ likelihood has to be chosen, only a predictive rule
+- Updates beliefs directly on observables instead of latent parameters \[1, 5\]
 :::
 
 ::: box
@@ -697,6 +701,8 @@ $$
 
 ## The martingale property is sufficient, but not necessary {.appendix visibility="hidden"}
 
+
+## Proof: martingale property implies predictive coherence {.appendix visibility="uncounted"}
 
 ## Proof/intuition for $F_\infty = P_\infty$ {.appendix visibility="uncounted"}
 
