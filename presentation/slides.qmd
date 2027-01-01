@@ -93,15 +93,15 @@ $$
 ## Table of contents {.tight}
 
 ::: {.agenda style="padding-top: 1em"}
-1. How does predictive Bayes obtain a posterior?
+1. How is a posterior obtained in predictive Bayes?
 2. When do predictive and traditional Bayes yield the same posterior?
-3. Which predictive rules yield a valid posterior?
+3. Which predictive rules produce a valid posterior?
 4. Practical application
 :::
 
 ## {.question data-q="1"}
 
-How does predictive Bayes obtain a posterior?
+How is a posterior obtained in predictive Bayes?
 
 ## Two approaches to Bayesian uncertainty quantification {.tight}
 
@@ -197,7 +197,7 @@ window.addEventListener('load', () => {
 ## {.answer}
 
 ::: qa
-[How does predictive Bayes obtain a posterior?]{.asked}
+[How is a posterior obtained in predictive Bayes?]{.asked}
 
 [Each imputation of the missing observations $Y_{n+1:\infty}$ yields one draw of $\Theta$]{.dot}
 
@@ -390,7 +390,7 @@ $$
 
 ## {.question data-q="3"}
 
-Which predictive rules yield a valid posterior?
+Which predictive rules produce a valid posterior?
 
 ## Requirements on the predictive rule for a valid posterior {.tight}
 
@@ -521,7 +521,7 @@ $$
 ## {.answer}
 
 ::: qa
-[Which predictive rules yield a valid posterior?]{.asked}
+[Which predictive rules produce a valid posterior?]{.asked}
 
 [If the predictives form a martingale, the conditions for predictive coherence are met]{.dot}
 
