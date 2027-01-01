@@ -117,7 +117,7 @@
     // axes
     ctx.strokeStyle = fg; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(L.x0, L.y0 - 10); ctx.lineTo(L.x0, L.y1); ctx.lineTo(L.x1 + 12, L.y1); ctx.stroke();
     ctx.font = '16px Arial, Helvetica, sans-serif'; ctx.fillStyle = muted; ctx.textAlign = 'right';
-    for (const p of [0, 0.5, 1]) { if (step < HIST) ctx.fillText(String(p), L.x0 - 8, Y(p) + 5); ctx.strokeStyle = '#e3e4e6'; ctx.beginPath(); ctx.moveTo(L.x0, Y(p)); ctx.lineTo(L.x1, Y(p)); ctx.stroke(); }
+    for (const p of [0, 0.5, 1]) { if (p !== 0.5 || step < THETA) ctx.fillText(String(p), L.x0 - 8, Y(p) + 5); ctx.strokeStyle = '#e3e4e6'; ctx.beginPath(); ctx.moveTo(L.x0, Y(p)); ctx.lineTo(L.x1, Y(p)); ctx.stroke(); }
     ctx.textAlign = 'center';
     for (const v of [0, 2, 4]) ctx.fillText(String(v), X(v), L.y1 + 22);
     lab('xl', tex(step >= THETA ? 'y, \\; \\theta' : 'y'), (L.x0 + L.x1) / 2, L.y1 + 28, -50, 0);

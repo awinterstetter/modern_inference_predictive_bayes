@@ -136,16 +136,16 @@ $lmu-seal-white-uri: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxQAAAMgCAMA
   text-indent: 0;
 }
 
-// "•" bullet lines aligned with the "⇒" lines:   [text]{.dot}
+// "•" bullet lines left-aligned with the "⇒" arrows, gap to the text as in a normal list:   [text]{.dot}
 .reveal .dot {
   display: inline-block;
-  padding-left: 1.5em;
-  text-indent: -1.5em;
+  padding-left: 0.85em;
+  text-indent: -0.85em;
 }
 .reveal .dot::before {
   content: "•";
   display: inline-block;
-  width: 1.5em;
+  width: 0.85em;
   text-indent: 0;
 }
 

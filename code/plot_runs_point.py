@@ -41,8 +41,8 @@ for step in (1, 2, 3):
     if step >= 2:
         for i in range(B):
             a.plot(y, PN[:, i], color="#9A9A9A", lw=1, alpha=0.5,
-                   label=rf"{B} runs: $P_\infty(y\mid x={args.x:g})$" if i == 0 else None)
-        a.scatter(medians, np.full(B, 0.5), color=MEDIAN, s=28, zorder=6, label=r"median $\theta$ of each run")
+                   label=rf"{B} paths: $P_\infty(y\mid x={args.x:g})$" if i == 0 else None)
+        a.scatter(medians, np.full(B, 0.5), color=MEDIAN, s=28, zorder=6, label=r"median $\theta$ of each path")
     a.set(ylim=(-0.01, 1.02), yticks=[0, 0.5, 1])
     a.tick_params(labelsize=13, labelbottom=False, bottom=False)
     a.spines[["top", "right"]].set_visible(False)

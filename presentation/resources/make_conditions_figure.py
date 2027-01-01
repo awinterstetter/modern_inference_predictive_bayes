@@ -3,6 +3,7 @@ one rule violating each of Fong et al.'s two conditions.
 
 Same model and data as martingale_posterior.html: y_i ~ N(theta, 1), theta ~ N(0, 1),
 n = 10, thetaBar_n = 1.84. Every panel uses the same standard normal draws.
+Grey: 150 paths; coloured line: mean over 10000 paths, so it shows the expectation.
 
   (a) Valid (Bayesian):      thetaBar_{k} = thetaBar_{k-1} + (Y_k - thetaBar_{k-1}) / (k+1),
                              Y_k ~ N(thetaBar_{k-1}, 1 + 1/k)        -> converges, centred
@@ -30,14 +31,15 @@ GREY = "#A9A7A0"
 TEXT = "#2F2F2F"
 
 N_OBS, K, B = 10, 1000, 150
+B_MEAN = 10000                           # paths behind the coloured mean line (only B are drawn)
 THETA_N = 1.84
 S2_N = 1 + 1 / (N_OBS + 1)
 C_SHIFT = 0.7
 
 
 def simulate(z, kind):
-    paths = np.empty((B, K + 1))
-    th = np.full(B, THETA_N)
+    paths = np.empty((len(z), K + 1))
+    th = np.full(len(z), THETA_N)
     paths[:, 0] = th
     for j in range(K):
         k = N_OBS + j + 1                    # number of observations after this update
@@ -55,9 +57,9 @@ def simulate(z, kind):
 
 def main():
     rng = np.random.default_rng(31542)
-    z = rng.standard_normal((B, K))
+    z = rng.standard_normal((B_MEAN, K))   # the first B rows are the drawn paths
     panels = [
-        ("valid", "Valid Posterior", "$P_\\infty$ exists and $E[P_\\infty \\mid y_{1:n}] = P_n$", GREEN),
+        ("valid", "Valid posterior", "$P_\\infty$ exists and $E[P_\\infty \\mid y_{1:n}] = P_n$", GREEN),
         ("existence", "Existence condition violated", "no limit $P_\\infty$", ORANGE),
         ("unbiased", "Unbiasedness condition violated", "$P_\\infty$ exists, but $E[P_\\infty \\mid y_{1:n}] \\neq P_n$", ORANGE),
     ]
@@ -69,7 +71,8 @@ def main():
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.2), sharey=True)
     for ax, (kind, title, sub, colour) in zip(axes, panels):
         p = simulate(z, kind)
-        for row in p:
+        print(kind, "mean at the end:", round(p[:, -1].mean() - THETA_N, 3))
+        for row in p[:B]:
             ax.plot(x, row, color=GREY, alpha=0.35, linewidth=0.7)
         ax.plot(x, p.mean(axis=0), color=colour, linewidth=2.6)
         ax.axhline(THETA_N, color=TEXT, linestyle=(0, (4, 4)), linewidth=1.2)
