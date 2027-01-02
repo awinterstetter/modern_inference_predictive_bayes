@@ -152,7 +152,7 @@ When only $y_{1:n}$ is observed, $\Theta$ remains uncertain: $\;\Theta \sim \pi(
 :::
 
 ::: {.fragment style="margin-top: 0.8em; --r-block-margin: 12px"}
-**Quantifying uncertainty about $\Theta$:**
+**Quantify uncertainty about $\Theta$:**
 
 :::: {style="display: flex; align-items: center; gap: 0.6em"}
 ::: {style="white-space: nowrap"}
@@ -395,14 +395,14 @@ Which predictive rules produce a valid posterior?
 ## Requirements on the predictive rule for a valid posterior {.tight}
 
 ::: {style="padding-top: 1.2em"}
-Specify 1-step-ahead predictive distributions without requiring an implicit prior $\times$ likelihood representation
+Specify 1-step-ahead predictive distributions directly
 :::
 
 $$
 (P_i)_{i \ge n} \quad \text{with} \quad P_i(y) = P(Y_{i+1} \le y \mid y_{1:i})
 $$
 
-[Bayes' theorem no longer guarantees that the resulting posterior is valid \[1\]]{.bang}
+[Without a prior $\times$ likelihood representation, the resulting posterior is not guaranteed to be valid]{.bang}
 
 ::: {.fragment fragment-index="1" style="margin-top: 2.2em"}
 **Predictive coherence** \[1\]: a posterior is valid when the predictives $P_i(y)$ meet the following conditions
@@ -437,47 +437,52 @@ $E[P_\infty(y) \mid y_{1:n}] = P_n(y)$
 
 ## Martingale property ensures predictive coherence
 
-:::: {.columns style="padding-top: 0.4em"}
-::: {.column width="46%"}
-::: box
+:::: {style="display: grid; grid-template-columns: 45.5% 9% 45.5%; align-items: center; padding-top: 0.8em"}
+::: {.box style="margin: 0; align-self: stretch; box-sizing: border-box"}
 [**$P_n, P_{n+1}, \dots$ form a martingale** \[6\]]{style="color: #2F2F2F"}
 
 $E[P_i(y) \mid y_{1:i-1}] = P_{i-1}(y) \;\; \forall y$
 
 [On average, an update does not change the predictive]{style="font-size: 0.85em; color: #626468"}
 :::
+
+::: {.fragment fragment-index="1" style="text-align: center; font-size: 1.8em; line-height: 1"}
+$\Rightarrow$
 :::
-::: {.column .fragment fragment-index="2" style="width: 8%; text-align: center; font-size: 1.8em; padding-top: 1.1em"}
-$\Leftrightarrow$
+
+::: {.box .fragment fragment-index="1" style="margin: 0; align-self: stretch; box-sizing: border-box"}
+[**Predictive coherence holds**]{style="color: #2F2F2F"}
+
+**(1)** $P_\infty$ exists and **(2)** $E[P_\infty \mid y_{1:n}] = P_n$
+
+[Resulting posterior is valid \[1, 7\]]{style="font-size: 0.85em; color: #626468"}
 :::
-::: {.column width="46%"}
-::: {.box .fragment fragment-index="2" style="position: relative"}
+
+::: {.fragment fragment-index="2" style="text-align: center; font-size: 1.8em; line-height: 1; padding: 0.35em 0"}
+$\Updownarrow$
+:::
+
+::: {style="grid-column: 2 / 4"}
+:::
+
+::: {.box .fragment fragment-index="2" style="margin: 0; align-self: stretch; box-sizing: border-box"}
 [**Imputed $Y_{n+1}, Y_{n+2}, \dots$ are c.i.d.** \[7\]]{style="color: #2F2F2F"}
 
 $P(Y_{i+k} \le y \mid y_{1:i}) = P_i(y) \;\; \forall k \ge 1$
 
-[Exchangeable sequences $\subset$ c.i.d. sequences]{style="font-size: 0.85em; color: #626468"}[c.i.d.: conditionally identically distributed]{style="position: absolute; left: 0; top: calc(100% + 0.4em); font-size: 0.85em; color: #626468"}
-:::
-:::
-::::
-
-::: {.fragment fragment-index="1" style="width: 45.5%; margin-top: 0; text-align: center; font-size: 1.8em; line-height: 1"}
-$\Downarrow$
+[c.i.d.: conditionally identically distributed]{style="font-size: 0.85em; color: #626468"}
 :::
 
-:::: {.fragment fragment-index="1" style="display: flex; align-items: center; margin: 0.9em 0 1.4em"}
-::: {.box style="flex: 0 0 45.5%; box-sizing: border-box; margin: 0"}
-[**Predictive coherence**]{style="color: #2F2F2F"}
-
-**(1)** $P_\infty$ exists and **(2)** $E[P_\infty \mid y_{1:n}] = P_n$
-:::
-
-::: {style="flex: 0 0 9%; text-align: center; font-size: 1.8em; line-height: 1"}
+::: {.fragment fragment-index="2" style="text-align: center; font-size: 1.8em; line-height: 1"}
 $\Rightarrow$
 :::
 
-::: {.box style="flex: 0 0 45.5%; align-self: stretch; box-sizing: border-box; margin: 0; display: flex; align-items: center"}
-Predictive resampling yields a<br>**valid posterior** \[1, 7\]
+::: {.box .fragment fragment-index="2" style="margin: 0; align-self: stretch; box-sizing: border-box"}
+[**No implicit prior $\times$ likelihood required**]{style="color: #2F2F2F"}
+
+Exchangeable sequences $\subset$ c.i.d. sequences
+
+[de Finetti \[4\] only applies to exchangeable sequences]{style="font-size: 0.85em; color: #626468"}
 :::
 ::::
 
@@ -506,8 +511,8 @@ $$
 :::
 
 ::: {.sub-bullets style="padding-left: 1.5em"}
-- $F_\infty$: empirical distribution of the completed dataset $\{y_{1:n}, Y_{n+1:\infty}\}$ with simulated $Y_{n+1:\infty}$
-- $\Pi(F_\infty \mid y_{1:n})$: distribution of $F_\infty$ given the observed data, implied by the predictives
+- $F_\infty$: empirical distribution of the completed dataset $\{y_{1:n}, Y_{n+1:\infty}\}$ with imputed $Y_{n+1:\infty}$
+- $\Pi(F_\infty \mid y_{1:n})$: distribution of $F_\infty$ given the observed data
 :::
 
 ::: {.box .fragment style="margin-top: 1.2em"}
@@ -523,9 +528,9 @@ $$
 ::: qa
 [Which predictive rules produce a valid posterior?]{.asked}
 
-[If the predictives form a martingale, the conditions for predictive coherence are met]{.dot}
+[Sequence of predictives forms a martingale $\;\Rightarrow\;$ conditions for predictive coherence are met]{.dot}
 
-[The resulting posterior is obtained without relying on a prior $\times$ likelihood representation]{.then}
+[Resulting valid posterior is obtained without a prior $\times$ likelihood representation]{.bang}
 :::
 
 ## {.question data-q="4"}
@@ -534,7 +539,7 @@ Practical application
 
 ## Observation noise and model uncertainty drive the PPD width {.tight}
 
-- A black-box model (TabICL \[8\]) generates a posterior predictive distribution (PPD) for $y$ given $x$
+- A black-box model (TabICL \[8\]) generates a posterior predictive distribution (PPD) for $y$ given $x$ and data $\mathcal D$
 
 ![](resources/ppd_point.png){.nostretch width=45% fig-align="center"}
 
@@ -564,7 +569,7 @@ P_\infty^{(b)}(y \mid x)
 $$
 :::
 
-[Each limit $P_\infty^{(b)}(y \mid x)$ is a plausible version of the true $P(y \mid x)$]{.dot style="margin-top: 1.5em"}
+[Each limit $P_\infty^{(b)}(y \mid x)$ is a plausible candidate for the true $P(y \mid x)$]{.dot style="margin-top: 1.5em"}
 
 [Spread of the median $\theta$ across $B$ paths approximates model uncertainty]{.then}
 
@@ -576,7 +581,7 @@ $$
 </div>
 ```
 
-[In this example, the spread of the martingale posterior is close to that of the exact Bayesian posterior]{.then .fragment}
+[In this example, the spread of the martingale posterior is close to that of the exact Bayesian posterior]{.then}
 
 ## Discussion & limitations {.tight}
 
@@ -586,7 +591,7 @@ $$
 
 - Limits $P_\infty$ can be computed in parallel, reducing computation time \[10\]
 - No prior $\times$ likelihood has to be chosen, only a predictive rule
-- Updates beliefs directly on observables instead of latent parameters \[1, 5\]
+- Beliefs are updated directly on observables instead of latent parameters \[1, 5\]
 :::
 
 ::: box
@@ -607,7 +612,7 @@ $$
 - Predictive Bayesian inference treats the missing observations $Y_{n+1:\infty}$ as the source of uncertainty
 - $Y_{n+1:\infty}$ is imputed using the predictive resampling algorithm
 - By Doob, predictive resampling using the posterior predictive recovers $\pi(\theta \mid y_{1:n})$
-- A predictive rule $P_i(y)$ satisfying the martingale property produces the martingale posterior
+- A predictive rule satisfying the martingale property produces a valid posterior
 - Martingale posteriors generalize traditional Bayes by not needing a prior $\times$ likelihood representation
 :::
 
@@ -647,6 +652,8 @@ Appendix
 
 \[11\] Stone, C. J. (1982). Optimal global rates of convergence for nonparametric regression. *The Annals of Statistics*, 10(4), 1040–1053.
 
+\[12\] Müller, S., Hollmann, N., Pineda Arango, S., Grabocka, J. & Hutter, F. (2022). Transformers can do Bayesian inference. *International Conference on Learning Representations (ICLR)*. arXiv:2112.10510.
+
 :::
 
 ## Doob's theorem in detail {.appendix visibility="uncounted"}
@@ -684,27 +691,95 @@ $$
 
 <iframe class="embed" src="resources/martingale_posterior_variance.html?embed&frozen&v=3"></iframe>
 
+## Proof: martingale property implies predictive coherence {.appendix .tight visibility="uncounted"}
+
+Fix $y$ and assume $E[P_i(y) \mid y_{1:i-1}] = P_{i-1}(y)$ for all $i > n$. Since $P_i(y)$ is a probability, $0 \le P_i(y) \le 1$.
+
+::: {.box style="margin-top: 0.8em"}
+[**(1) Existence**]{style="color: #2F2F2F"}
+
+A bounded martingale converges almost surely (martingale convergence theorem):
+
+$$
+P_N(y) \longrightarrow P_\infty(y) \quad \text{a.s.} \qquad \text{for } N \to \infty
+$$
+
+[The limits for all $y$ together form a random distribution function \[7\]]{style="font-size: 0.85em; color: #626468"}
+:::
+
+::: {.box style="margin-top: 0.8em"}
+[**(2) Unbiasedness**]{style="color: #2F2F2F"}
+
+$$
+E[P_\infty(y) \mid y_{1:n}] \;\overset{\text{bounded}}{=}\; \lim_{N \to \infty} E[P_N(y) \mid y_{1:n}] \;\overset{\text{martingale}}{=}\; P_n(y)
+$$
+
+[First step: dominated convergence; second step: tower property, applied $N - n$ times]{style="font-size: 0.85em; color: #626468"}
+:::
+
+## Exchangeable sequence vs. c.i.d. sequence {.appendix .tight visibility="uncounted"}
+
+Coin flips: the predictive probability $p_i$ of a 1 starts at $p_0 = \tfrac12$ and is updated after every flip
+
+::: {style="margin: 0.1em 0 0.3em; font-size: 1em; line-height: 1.9"}
+| | Traditional Bayes | Other update rule |
+|:---|:---|:---|
+| **Update rule** | $\theta \sim \text{Beta}(1, 1), \;\; Y_i \mid \theta \overset{\text{iid}}{\sim} \text{Bernoulli}(\theta)$ | $p_i = (1 - \alpha_i)\, p_{i-1} + \alpha_i\, y_i, \;\; \alpha_i = \tfrac{1}{2i}$ |
+| **Martingale property** | Follows from exchangeability | $\begin{aligned} E[p_i \mid y_{1:i-1}] &= (1 - \alpha_i)\, p_{i-1} + \alpha_i\, E[Y_i \mid y_{1:i-1}] \\ &= (1 - \alpha_i)\, p_{i-1} + \alpha_i\, p_{i-1} = p_{i-1} \end{aligned}$ |
+| **Exchangeable** | $\begin{aligned} P(1,1,0) &= \tfrac12 \cdot \tfrac23 \cdot \tfrac14 = \tfrac{1}{12} \\ P(0,1,1) &= \tfrac12 \cdot \tfrac13 \cdot \tfrac12 = \tfrac{1}{12} \end{aligned}$ | $\begin{aligned} P(1,1,0) &= \tfrac12 \cdot \tfrac34 \cdot \tfrac{3}{16} = \tfrac{9}{128} \\ P(0,1,1) &= \tfrac12 \cdot \tfrac14 \cdot \tfrac{7}{16} = \tfrac{7}{128} \end{aligned}$ |
+| [**Posterior**<br>[after flips 1, 1, 0]{style="font-size: 0.85em; color: #626468"}]{style="display: block; line-height: 1.4"} | ![](resources/coin_bayes.svg){.nostretch width=370px style="margin: 0; display: block"} | ![](resources/coin_other.svg){.nostretch width=370px style="margin: 0; display: block"} |
+
+: {tbl-colwidths="[20,38,42]"}
+:::
+
+[Both satisfy the martingale property, but only traditional Bayes has a prior $\times$ likelihood]{.then}
+
+[Chosen weight $\alpha_i$ reflects the subjective belief about how informative a new draw is]{.then}
+
+## The martingale property is sufficient, but not necessary {.appendix visibility="hidden"}
+
+## Proof: $F_\infty = P_\infty$ {.appendix .tight visibility="uncounted"}
+
+Fix $y$. Each imputed $Y_i \sim P_{i-1}$ splits into its prediction and a prediction error:
+
+$$
+\mathbb{1}\{Y_i \le y\} = P_{i-1}(y) + \varepsilon_i, \qquad E[\varepsilon_i \mid y_{1:i-1}] = 0
+$$
+
+::: {.box style="margin-top: 0.4em"}
+[**Empirical distribution of the completed dataset**]{style="color: #2F2F2F"}
+
+$$
+F_N(y) \;=\; \underbrace{\frac{1}{N}\sum_{i=1}^{n} \mathbb{1}\{y_i \le y\}}_{\textbf{(1)}\;\longrightarrow\; 0} \;+\; \underbrace{\frac{1}{N}\sum_{i=n+1}^{N} P_{i-1}(y)}_{\textbf{(2)}\;\longrightarrow\; P_\infty(y)} \;+\; \underbrace{\frac{1}{N}\sum_{i=n+1}^{N} \varepsilon_i}_{\textbf{(3)}\;\longrightarrow\; 0}
+$$
+:::
+
+::: {style="margin-top: 0.6em; --r-block-margin: 10px"}
+**(1)** Observed data: $n$ is fixed while $N \to \infty$
+
+**(2)** Average of a sequence that converges a.s. to $P_\infty(y)$
+
+**(3)** Errors average out (law of large numbers for martingale differences)
+:::
+
+[$F_N(y) \longrightarrow P_\infty(y)$ a.s., so $F_\infty = P_\infty$ \[1, 7\]]{.then}
+
 ## Martingale posterior for the variance of $F_\infty$ {.appendix .tight visibility="uncounted"}
 [Each path yields one limit $F_\infty^{(b)}$ and therefore one variance; $n = 10$, $N = 5000$, $B = 2000$]{.subtitle}
 
 ![](resources/pf_variance.svg){.nostretch width=96% fig-align="center" style="margin-top: 0.6em"}
 
-## Implications for generalization capabilities {.appendix .tight visibility="uncounted"}
-[Every exchangeable sequence is c.i.d., but not every c.i.d. sequence is exchangeable]{.subtitle}
+## Tabular foundation models – general idea {.appendix .tight visibility="uncounted"}
 
-- Predictive Bayes imposes a weaker condition on the predicted observations for obtaining valid posteriors
-- c.i.d. observations don't need to be exchangeable as in traditional Bayes
+![](resources/tabicl.svg){.nostretch width=92% fig-align="center" style="margin: 0 auto"}
 
-![](resources/venn_main.svg){.nostretch width=62% fig-align="center"}
+::: {style="margin: -0.9em 0 -0.5em; font-size: 0.95em"}
+$$
+p(y \mid x, \mathcal D) = \int p(y \mid x, f)\; \pi(f \mid \mathcal D)\, df, \qquad \pi(f \mid \mathcal D) \;\propto\; \pi(f) \prod_{i=1}^{n} p(y_i \mid x_i, f)
+$$
+:::
 
-[Given that the predictive rule keeps the martingale property, valid posteriors can be acquired without an implicit prior $\times$ likelihood representation]{.then}
-
-## The martingale property is sufficient, but not necessary {.appendix visibility="hidden"}
-
-
-## Proof: martingale property implies predictive coherence {.appendix visibility="uncounted"}
-
-## Proof/intuition for $F_\infty = P_\infty$ {.appendix visibility="uncounted"}
+[TabICL learns to output the PPD directly (as 999 quantiles) \[12\]]{.then}
 
 ## Equally wide PPDs can have different causes {.appendix visibility="uncounted"}
 
@@ -716,19 +791,6 @@ $$
 ```
 
 [PPD alone cannot tell noisy data from model uncertainty \[9\]]{.then}
-
-## PPD is much wider than the posterior of the median {.appendix .tight visibility="uncounted"}
-
-![](resources/runs_point_ppd.svg){.nostretch width=96% fig-align="center" style="margin-top: 0.6em"}
-
-[Most of the PPD width at $x = 1$ is observation noise, not model uncertainty]{.then}
-
-## Credible intervals for the median across $x$ {.appendix .tight visibility="uncounted"}
-
-![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
-
-- Optimal: exact Bayesian posterior, AMP: martingale posterior
-- One simulated dataset, coverage over 25 values of $x$
 
 ## The copula update step {.appendix .tight visibility="uncounted"}
 [One update of the predictive at a fixed $x$: probability mass moves towards the new draw $Y_i$ \[1, 9\]]{.subtitle}
@@ -762,6 +824,19 @@ $$
   (a) When $\beta \le \frac{1}{2}$, then the posterior does not shrink with more data
   (b) Achieve best convergence rate $n^{-2/(d+4)}$ following \[11\]
 - $C_{n,N} = \sqrt{1 - (1 + N/n)^{-(2\beta - 1)}}$
+
+## PPD is much wider than the posterior of the median {.appendix .tight visibility="uncounted"}
+
+![](resources/runs_point_ppd.svg){.nostretch width=96% fig-align="center" style="margin-top: 0.6em"}
+
+[Most of the PPD width at $x = 1$ is observation noise, not model uncertainty]{.then}
+
+## Credible intervals for the median across $x$ {.appendix .tight visibility="uncounted"}
+
+![](resources/figure1.png){.nostretch width=88% fig-align="center" style="margin-top: 1em"}
+
+- Optimal: exact Bayesian posterior, AMP: martingale posterior
+- One simulated dataset, coverage over 25 values of $x$
 
 ## Bayesian additive spline model ("Optimal") {.appendix visibility="hidden"}
 [Data-generating model and exact posterior behind the "Optimal" credible intervals \[9\]]{.subtitle}
